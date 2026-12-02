@@ -1411,6 +1411,8 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each GuiLib release, newest first.", [
+    *release("0.12.17", "2026-12-02",
+             "**Fix:** HUD overlays no longer draw their boxes over their text when [Gnetum](https://github.com/decce6/Gnetum) is installed. Gnetum queues the Minecraft-font text, items and images of HUDs it does not cache and adds them again under its cached HUD image, while GuiLib's boxes went straight into that image. While Gnetum queues, GuiLib's boxes are queued with them, in the same order. Without Gnetum nothing changes."),
     *release("0.12.16", "2026-11-20",
              "Performance only, no API or behaviour changes: the font for a text style (family, weight, italic) is looked up once and cached, instead of filtering the font's faces again for every text drawn each frame, so HUDs with a lot of text cost less per frame."),
     *release("0.12.15", "2026-11-19",
