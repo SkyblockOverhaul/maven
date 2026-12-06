@@ -354,7 +354,9 @@ Minecraft         GUI render states + GuiLib's shaders
            "(no blur pass, no textures).",
            "**Gradients** are drawn as their triangle meshes with per-vertex colors.",
            "**Text** is drawn from glyph textures (see below) as one batched run per text command; the glyph quads of a "
-           "run are cached and only rebuilt when the text, font or pixel size changes.",
+           "run are cached and only rebuilt when the text, font or pixel size changes. Minecraft-font runs that follow "
+           "each other with the same transform, size and clip become one vanilla text state, with glyphs prepared in an "
+           "earlier frame, so Minecraft places them in its layers once instead of once per run.",
            "**Images** are textured quads; SVGs and filtered images come from GuiLib's texture caches.",
            "**Items, entities and player heads** are drawn with Minecraft's own renderers, mapped through the current "
            "transform.",
@@ -380,7 +382,9 @@ Minecraft         GUI render states + GuiLib's shaders
            "Characters a font doesn't have fall back to Minecraft's font (CJK, emoji …).",
            "`§` color and format codes are split into styled runs before layout ever sees the text; `text(component)` "
            "turns Minecraft `Component`s into spans with their colors, styles, hover and click events.",
-           "`letter-spacing` is added by a measuring wrapper around the font manager, so layout and drawing agree.")),
+           "`letter-spacing` is added by a measuring wrapper around the font manager, so layout and drawing agree.",
+           "When resources reload, the font caches are cleared after Minecraft's fonts reload and `TextMeasurer.generation` "
+           "changes, so every open document lays out again with the new widths.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Images", "images"),

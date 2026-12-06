@@ -1411,6 +1411,9 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each GuiLib release, newest first.", [
+    *release("0.12.18", "2026-12-06",
+             "Performance: HUDs and screens with Minecraft-font text cost about half as much per frame for their text. Text runs drawn one after another (same transform, size and clip) are added to Minecraft as one text element whose glyphs were prepared in an earlier frame, instead of one element per run that Minecraft prepared and placed in its GUI layers again every frame. Font lookups, font metrics and Minecraft-font widths are cached too. Measured with all SBO overlays: GuiLib's HUD drawing went from 0.22 s to 0.12 s per 2 minutes of play. Mods hooking `GuiRenderState.addText` (e.g. Gnetum) still see the text.",
+             "**Fix:** fonts follow resource packs. When resources reload (changing packs, F3+T), widths, metrics, loaded TTFs and glyphs are dropped after Minecraft's fonts reload, and open screens and HUDs lay out again, so a pack that changes the Minecraft font or an `@font-face` font no longer leaves text at the old widths. `TextMeasurer.generation` tells a document that fonts measure differently now."),
     *release("0.12.17", "2026-12-02",
              "**Fix:** HUD overlays no longer draw their boxes over their text when [Gnetum](https://github.com/decce6/Gnetum) is installed. Gnetum queues the Minecraft-font text, items and images of HUDs it does not cache and adds them again under its cached HUD image, while GuiLib's boxes went straight into that image. While Gnetum queues, GuiLib's boxes are queued with them, in the same order. Without Gnetum nothing changes."),
     *release("0.12.16", "2026-11-20",
