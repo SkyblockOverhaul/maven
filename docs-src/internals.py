@@ -255,7 +255,9 @@ Minecraft         GUI render states + GuiLib's shaders
           "(`ease`, `cubic-bezier()`, `steps()` …), honouring delay, iteration count, direction, fill mode and "
           "play state, and writes the interpolated values. Like the cascade, transitions win over animations. The "
           "animator then reports which properties changed: only paint-only ones means repaint, anything else means "
-          "relayout of that element's path."),
+          "relayout of that element's path. In a `GuiLibScreen` the animation time advances at most 34 ms per frame: "
+          "a slow frame (like the first one of a new screen) slows animations down instead of skipping them, so an "
+          "opening animation still plays from the start."),
         p("Interpolation is per value type: colors per channel, lengths and `calc()` mixes, transform lists function by "
           "function, shadow and filter lists entry by entry, gradients stop by stop, `visibility` switches at the "
           "visible end. Values that can't be interpolated switch at the end."),

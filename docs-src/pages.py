@@ -1411,6 +1411,8 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each GuiLib release, newest first.", [
+    *release("0.12.20", "2026-12-10",
+             "Animations in screens no longer skip their start after a slow frame. Animation time advances at most 34 ms per frame, so the slow first frame of a new screen slows an opening animation down instead of eating most of it. Before, a short `@keyframes` opening animation often only showed its end and the screen seemed to pop up. See [How GuiLib works](internals.html)."),
     *release("0.12.19", "2026-12-08",
              "**Fix:** clipping (`overflow: hidden`, scroll containers) no longer loses up to a pixel at the right and bottom edge when the screen has its own scale. The clip rect is now taken to GUI pixels and rounded outwards before Minecraft gets it, since Minecraft rounded its position and size down one by one. The clipping box's own background no longer shows there as a thin strip."),
     *release("0.12.18", "2026-12-06",
