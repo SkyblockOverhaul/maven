@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.sbo",
+    "module": "guilib-26.1.2-fabric",
+    "version": "0.12.20",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "guilib-26.1.2-fabric-0.12.20.jar",
+          "url": "guilib-26.1.2-fabric-0.12.20.jar",
+          "size": 3433050,
+          "sha512": "d034221d744b5a42190ec680c0650a5e11abee58acec545853eedf8bd6577f02acd8f7c12626d61d8677c0a2d9b663ef073bf75e4a31c856854f2dcddced57c7",
+          "sha256": "afbd37e4538d24f38be096efbcd1a4558d55196b52886cc719c5b47b17e2803d",
+          "sha1": "510881c76a3dc28be0a06f700ae54b0cd3200d89",
+          "md5": "88e08fb9433e55c8d1f1bf870f826418"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.19.5"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.155.3+26.1.2"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-language-kotlin",
+          "version": {
+            "requires": "1.14.1+kotlin.2.4.20"
+          }
+        },
+        {
+          "group": "com.github.weisj",
+          "module": "jsvg",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "guilib-26.1.2-fabric-0.12.20.jar",
+          "url": "guilib-26.1.2-fabric-0.12.20.jar",
+          "size": 3433050,
+          "sha512": "d034221d744b5a42190ec680c0650a5e11abee58acec545853eedf8bd6577f02acd8f7c12626d61d8677c0a2d9b663ef073bf75e4a31c856854f2dcddced57c7",
+          "sha256": "afbd37e4538d24f38be096efbcd1a4558d55196b52886cc719c5b47b17e2803d",
+          "sha1": "510881c76a3dc28be0a06f700ae54b0cd3200d89",
+          "md5": "88e08fb9433e55c8d1f1bf870f826418"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "guilib-26.1.2-fabric-0.12.20-sources.jar",
+          "url": "guilib-26.1.2-fabric-0.12.20-sources.jar",
+          "size": 1565107,
+          "sha512": "08f362ac371f68389685b4b637809e20041ea5dbc1936aea1c8628f663b3a71b0be392d3806b376d361c0930209eb1cc3e273443d4f75487aa6a61b51eadcfe3",
+          "sha256": "92712af36e73c35ef6d07a4f0496b0f6876aab769b2719a82e608d77b07fb176",
+          "sha1": "18ed5b9c804013a6ed8ec064bd1c5111cf1f9393",
+          "md5": "c64ebe85343a45e95076289d711aec36"
+        }
+      ]
+    }
+  ]
+}
