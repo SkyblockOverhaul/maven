@@ -55,7 +55,7 @@
     // Search.
     var input = document.getElementById("search");
     var box = document.querySelector(".search-results");
-    var index = window.GUILIB_SEARCH || [];
+    var index = window.WEAVEUI_SEARCH || [];
     var sel = -1;
 
     // Lower case without spaces/punctuation, so "hotreload" matches "hot-reloaded" and "hot reload".

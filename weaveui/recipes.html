@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes · WeaveUI docs</title>
+<meta name="description" content="Short answers to common UI tasks.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="22" height="22"><span>WeaveUI</span><span class="version">v0.13.0</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs…" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+    <div class="search-results" hidden></div>
+  </div>
+  <nav class="top-links"><a href="getting-started.html">Get started</a><a href="../">Maven</a><a class="icon-link" href="https://discord.com/invite/QvM6b9jsJD" target="_blank" rel="noopener" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="icon-link" href="https://ko-fi.com/skyblock_overhaul" target="_blank" rel="noopener" title="Support us on Ko-fi" aria-label="Ko-fi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 5.5A1.5 1.5 0 013.5 4h14A1.5 1.5 0 0119 5.5V6h.5a4 4 0 010 8H19v.5A5.5 5.5 0 0113.5 20h-6A5.5 5.5 0 012 14.5zM19 8v4h.5a2 2 0 000-4zM10.5 15.6l-3.2-3.1a2.1 2.1 0 013.2-2.7 2.1 2.1 0 013.2 2.7z"/></svg></a></nav>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-link" href="index.html">WeaveUI</a><a class="nav-link" href="getting-started.html">Getting started</a><a class="nav-link" href="changelog.html">Changelog</a></div><div class="nav-group"><div class="nav-group-title">Guide</div><a class="nav-link" href="components.html">Components &amp; hooks</a><a class="nav-link" href="differences.html">Differences from the web</a><a class="nav-link active" href="recipes.html">Recipes</a><div class="nav-sub"><a href="#layout" class="sub-h2">Layout</a><a href="#behaviour" class="sub-h2">Behaviour</a><a href="#animation" class="sub-h2">Animation</a><a href="#a-complete-example" class="sub-h2">A complete example</a></div><a class="nav-link" href="internals.html">How WeaveUI works</a></div><div class="nav-group"><div class="nav-group-title">Reference</div><a class="nav-link" href="elements.html">Elements</a><a class="nav-link" href="controls.html">Form controls</a><a class="nav-link" href="overlays.html">Panels &amp; overlays</a><a class="nav-link" href="events.html">Events</a><a class="nav-link" href="css.html">CSS</a></div></aside>
+  <main class="content">
+    <article>
+      <div class="page-head"><div class="eyebrow">Guide</div><h1>Recipes</h1><p class="lead">Short answers to common UI tasks.</p></div>
+      <h2 id="layout"><a class="anchor" href="#layout">#</a>Layout</h2><div class="table-wrap"><table><thead><tr><th>Task</th><th>How</th></tr></thead><tbody><tr><td>Full-screen centered panel</td><td><code>body { display: flex; align-items: center; justify-content: center }</code> + a sized child</td></tr><tr><td>Scrollable list filling the rest</td><td>Parent <code>display: flex; flex-direction: column; height: …</code>, list <code>flex-grow: 1; min-height: 0; overflow: auto</code></td></tr><tr><td>Ellipsis</td><td><code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis</code> (+ <code>min-width: 0</code> in flex rows)</td></tr><tr><td>Responsive tiles</td><td><code>display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 4px</code> (<code>auto-fit</code> collapses empty columns so a few tiles stretch)</td></tr><tr><td>Sidebar + content</td><td><code>display: grid; grid-template-columns: 80px 1fr</code> (or <code>grid-template-areas</code>)</td></tr><tr><td>Horizontal scroll row</td><td><code>display: flex; overflow-x: auto; overflow-y: hidden</code> with <code>flex-shrink: 0</code> on the children</td></tr><tr><td>Scrollbar that hides when idle</td><td><code>scroll(className = &quot;list weaveui-autohide&quot;)</code>; color: <code>.list { --weaveui-scrollbar-thumb: #5b8def }</code></td></tr><tr><td>Zebra rows</td><td><code>.row:nth-child(even) { background-color: #2b2d31 }</code>; skipping hidden rows: <code>.row:nth-child(even of :not(.hidden))</code></td></tr><tr><td>Theme</td><td>Define <code>--vars</code> on <code>:root</code> in one CSS file and use <code>var(--x)</code> everywhere</td></tr></tbody></table></div><h2 id="behaviour"><a class="anchor" href="#behaviour">#</a>Behaviour</h2><div class="table-wrap"><table><thead><tr><th>Task</th><th>How</th></tr></thead><tbody><tr><td>Close button</td><td><code>button(onClick = { WeaveUI.close() }) { +&quot;✕&quot; }</code></td></tr><tr><td>Async data</td><td><code>val r = useAsync { slowCall() }</code> → show <code>r.loading</code> / <code>r.error</code> / <code>r.value</code>, <code>r.reload()</code> to refresh; <code>useFuture</code> / <code>usePromise</code> for futures and callback APIs</td></tr><tr><td>Keyboard shortcut for the screen</td><td><code>useDocumentEvent(&quot;keydown&quot;) { e -&gt; if ((e as KeyboardEvent).key == &quot;r&quot;) refresh() }</code></td></tr><tr><td>Feedback after an action</td><td><code>val toast = useToast()</code> → <code>toast.success(&quot;Saved&quot;)</code></td></tr><tr><td>Save a setting once, not while dragging</td><td><code>slider(..., onChangeEnd = { config.save() })</code></td></tr><tr><td>Only one accordion item open</td><td><code>details(open = openId == id, onToggle = { openId = if (it) id else null })</code></td></tr><tr><td>Reorderable list</td><td><code>sortableList(tasks, key = { it.id }, onReorder = { tasks = it }) { task, _ -&gt; div { +task.name } }</code></td></tr></tbody></table></div><h2 id="animation"><a class="anchor" href="#animation">#</a>Animation</h2><div class="table-wrap"><table><thead><tr><th>Task</th><th>How</th></tr></thead><tbody><tr><td>Hover fade</td><td><code>.card { transition: background-color 150ms } .card:hover { background-color: #333 }</code></td></tr><tr><td>Fade in on open</td><td><code>@keyframes fade-in { from { opacity: 0 } }</code> + <code>.panel { animation: fade-in 200ms ease-out }</code></td></tr><tr><td>Staggered slide-in</td><td><code>.item { animation: slide-in 300ms ease-out backwards }</code> and <code>style = &quot;animation-delay: ${i * 50}ms&quot;</code></td></tr><tr><td>Slide out before removal</td><td><code>presence(visible = open, exitMs = 200) { leaving -&gt; … }</code> + <code>.leaving { animation: slide-out 200ms forwards }</code></td></tr><tr><td>Animate removed list rows</td><td><code>presenceList(rows, key = { it.id }, exitMs = 200) { row, leaving -&gt; … }</code> + <code>.leaving { animation: row-out 200ms forwards }</code></td></tr><tr><td>Animate removed sortable rows</td><td><code>sortableList(…, exitMs = 200)</code> + <code>.my-list .weaveui-sortable-item.leaving { animation: row-out 200ms forwards }</code></td></tr><tr><td>Grow on hover</td><td><code>.card { transition: transform 150ms ease-out } .card:hover { transform: scale(1.05) }</code></td></tr><tr><td>Spinner</td><td><code>@keyframes spin { to { transform: rotate(360deg) } }</code> + <code>.spinner { animation: spin 1s linear infinite }</code></td></tr><tr><td>Animated height</td><td><code>collapse(open = expanded) { … }</code> (or <code>details</code>)</td></tr></tbody></table></div><h2 id="a-complete-example"><a class="anchor" href="#a-complete-example">#</a>A complete example</h2><p>A small party finder screen combining several controls:</p><div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="language-kotlin">val PartyFinder = component(&quot;PartyFinder&quot;) {
+    var category by useState(&quot;dungeons&quot;)
+    var size by useState(&quot;5&quot;)
+    var minCata by useState(30)
+    var note by useState(&quot;&quot;)
+    val toast = useToast()
+
+    div(className = &quot;finder&quot;) {
+        tabs(value = category, onChange = { category = it }) {
+            tab(&quot;dungeons&quot;, &quot;Dungeons&quot;); tab(&quot;kuudra&quot;, &quot;Kuudra&quot;); tab(&quot;fishing&quot;, &quot;Fishing&quot;)
+        }
+        div(className = &quot;form-row&quot;) {
+            span { +&quot;Size&quot; }
+            segmented(value = size, onChange = { size = it }) {
+                option(&quot;2&quot;, &quot;Duo&quot;); option(&quot;3&quot;, &quot;Trio&quot;); option(&quot;5&quot;, &quot;Full&quot;)
+            }
+        }
+        div(className = &quot;form-row&quot;) {
+            span { +&quot;Min. cata&quot; }
+            numberInput(value = minCata, onChange = { minCata = it }, min = 0, max = 50)
+        }
+        textarea(value = note, onChange = { note = it.value }, placeholder = &quot;Note&quot;, rows = 2, maxLength = 120)
+        button(className = &quot;primary&quot;, onClick = {
+            api.createParty(category, size.toInt(), minCata, note,
+                onSuccess = { toast.success(&quot;Party created&quot;) },
+                onError = { toast.error(it, title = &quot;Party finder&quot;) })
+        }) { +&quot;Create party&quot; }
+    }
+}</code></pre></div>
+      <nav class="pager"><a class="prev" href="differences.html"><span>Previous</span>Differences from the web</a><a class="next" href="internals.html"><span>Next</span>How WeaveUI works</a></nav>
+    </article>
+    <footer class="footer">WeaveUI 0.13.0 · Minecraft 26.1.2 / 26.2 / 26.3 (Fabric) · WeaveUI License · Screenshots taken in-game at GUI scale 2.<br>Made with AI assistance (Claude Opus 5.5 by Anthropic), proofread by Saotzuri.<div class="footer-links"><a class="icon-link" href="https://discord.com/invite/QvM6b9jsJD" target="_blank" rel="noopener" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="icon-link" href="https://ko-fi.com/skyblock_overhaul" target="_blank" rel="noopener" title="Support us on Ko-fi" aria-label="Ko-fi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 5.5A1.5 1.5 0 013.5 4h14A1.5 1.5 0 0119 5.5V6h.5a4 4 0 010 8H19v.5A5.5 5.5 0 0113.5 20h-6A5.5 5.5 0 012 14.5zM19 8v4h.5a2 2 0 000-4zM10.5 15.6l-3.2-3.1a2.1 2.1 0 013.2-2.7 2.1 2.1 0 013.2 2.7z"/></svg></a></div></footer>
+  </main>
+  <aside class="toc"><div class="toc-title">On this page</div><nav id="toc"></nav></aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/kotlin.min.js"></script>
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

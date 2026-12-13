@@ -1,5 +1,5 @@
 """
-Builds the GuiLib documentation site into ../guilib (static HTML, served by GitHub Pages).
+Builds the WeaveUI documentation site into ../weaveui (static HTML, served by GitHub Pages).
 
     python docs-src/build.py
 
@@ -12,9 +12,9 @@ import re
 import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(ROOT), "guilib")
-VERSION = "0.12.20"
-MC_VERSIONS = ["26.1.2", "26.2"]
+OUT = os.path.join(os.path.dirname(ROOT), "weaveui")
+VERSION = "0.13.0"
+MC_VERSIONS = ["26.1.2", "26.2", "26.3"]
 
 
 KOFI_URL = "https://ko-fi.com/skyblock_overhaul"
@@ -220,7 +220,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · GuiLib docs</title>
+<title>{title} · WeaveUI docs</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +231,7 @@ TEMPLATE = """<!doctype html>
 <body>
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="22" height="22"><span>GuiLib</span><span class="version">v{version}</span></a>
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="22" height="22"><span>WeaveUI</span><span class="version">v{version}</span></a>
   <div class="search">
     <input id="search" type="search" placeholder="Search the docs…" autocomplete="off" spellcheck="false">
     <kbd>/</kbd>
@@ -247,7 +247,7 @@ TEMPLATE = """<!doctype html>
       {body}
       <nav class="pager">{prev}{next}</nav>
     </article>
-    <footer class="footer">GuiLib {version} · Minecraft {mc} (Fabric) · LGPL-3.0 · Screenshots taken in-game at GUI scale 2.<br>Made with AI assistance (Claude Opus 5.5 by Anthropic), proofread by Saotzuri.<div class="footer-links">{social}</div></footer>
+    <footer class="footer">WeaveUI {version} · Minecraft {mc} (Fabric) · WeaveUI License · Screenshots taken in-game at GUI scale 2.<br>Made with AI assistance (Claude Opus 5.5 by Anthropic), proofread by Saotzuri.<div class="footer-links">{social}</div></footer>
   </main>
   <aside class="toc"><div class="toc-title">On this page</div><nav id="toc"></nav></aside>
 </div>
@@ -280,16 +280,16 @@ def plain(htm):
 
 # Shown at the top of every Reference page.
 REFERENCE_NOTE = note(
-    "Everything on the Reference pages is **included in GuiLib and ready to use**: the tags, controls, overlays, "
+    "Everything on the Reference pages is **included in WeaveUI and ready to use**: the tags, controls, overlays, "
     "events and CSS features need no extra dependency or setup, they are available in every DSL block and every "
-    "stylesheet. Elements and controls come with default styles from GuiLib's built-in stylesheet "
-    "(`guilib:css/ua.css`, like a browser's defaults): a `button` already looks like a button, a `select` opens a "
-    "menu. Your own CSS always wins over these defaults. Add GuiLib as a dependency (see "
+    "stylesheet. Elements and controls come with default styles from WeaveUI's built-in stylesheet "
+    "(`weaveui:css/ua.css`, like a browser's defaults): a `button` already looks like a button, a `select` opens a "
+    "menu. Your own CSS always wins over these defaults. Add WeaveUI as a dependency (see "
     "[Installation](getting-started.html#installation)) and import:", kind="tip", title="Built in") + code("""
-import net.sbo.guilib.core.dsl.*      // all tags, controls, overlays, hooks: div, button, select, modal, useToast, …
-import net.sbo.guilib.core.dom.*      // component, createContext, Element
-import net.sbo.guilib.core.event.*    // MouseEvent, KeyboardEvent, InputEvent, … (only when you name the types)
-import net.sbo.guilib.fabric.*        // GuiLib.open / close, text(Component), useTranslation()
+import net.sbo.weaveui.core.dsl.*      // all tags, controls, overlays, hooks: div, button, select, modal, useToast, …
+import net.sbo.weaveui.core.dom.*      // component, createContext, Element
+import net.sbo.weaveui.core.event.*    // MouseEvent, KeyboardEvent, InputEvent, … (only when you name the types)
+import net.sbo.weaveui.fabric.*        // WeaveUI.open / close, text(Component), useTranslation()
 """)
 
 
@@ -332,7 +332,7 @@ def build():
     for f in os.listdir(os.path.join(ROOT, "assets")):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(assets, f))
     with open(os.path.join(assets, "search-index.js"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("window.GUILIB_SEARCH = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.WEAVEUI_SEARCH = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"built {len(PAGES)} pages, {len(index)} search entries -> {OUT}")
 
 

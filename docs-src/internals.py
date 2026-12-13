@@ -1,4 +1,4 @@
-"""The "How GuiLib works" page: a tour through the library's internals, from a component to pixels."""
+"""The "How WeaveUI works" page: a tour through the library's internals, from a component to pixels."""
 from build import Page, h2, h3, p, ul, code, note, table
 from build import raw as _raw
 
@@ -22,14 +22,14 @@ def raw(*parts):
 def flat(blocks):
     return [b for x in blocks for b in (x if isinstance(x, list) else [x])]
 
-internals = Page("internals", "How GuiLib works", "Guide", (
-    "A detailed tour through GuiLib's internals: what happens between `GuiLib.open(App)` and the pixels on screen, "
+internals = Page("internals", "How WeaveUI works", "Guide", (
+    "A detailed tour through WeaveUI's internals: what happens between `WeaveUI.open(App)` and the pixels on screen, "
     "and why. You don't need any of this to build UIs, but it explains every behaviour you'll observe, helps "
     "with performance questions and is the map for reading or contributing to the source."), flat([
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("The big picture", "big-picture"),
-    raw(p("GuiLib is a small browser engine. It has the same stages as a real one, scaled down to what game UIs need, "
+    raw(p("WeaveUI is a small browser engine. It has the same stages as a real one, scaled down to what game UIs need, "
           "and it draws through Minecraft's GUI renderer instead of a window of its own:"),
         code("""
 Kotlin DSL        div(className = "card") { +"Hi" }
@@ -52,18 +52,18 @@ Layout            one LayoutBox per node (position, size, lines)
 Display list      [Box, Text, Image, Gradient, PushClip, …] + hit regions
   │  command renderer (Fabric backend)
   ▼
-Minecraft         GUI render states + GuiLib's shaders
+Minecraft         GUI render states + WeaveUI's shaders
 """, "plaintext", "The pipeline"),
         p("Every stage only does work when something it depends on changed. A UI that sits still costs almost "
           "nothing per frame: no styles are computed, nothing is laid out, the display list from the last change "
           "is drawn again."),
         p("The library is split in two halves:"),
         table(["Part", "Package", "What it contains"], [
-            ["Core", "`net.sbo.guilib.core`", "Everything above except the last step: DSL, components and hooks, reconciler, DOM, CSS parser and style engine, animations, layout, painting, events, the built-in controls. **Pure Kotlin without a single Minecraft import** (a unit test enforces this), so it runs in plain JUnit tests and doesn't change between Minecraft versions."],
-            ["Backend", "`net.sbo.guilib.fabric`", "The Minecraft side: the `GuiLibScreen` that hosts a document, input translation, the command renderer with its shaders, fonts (FreeType), images (PNG, SVG via JSVG, GIF), items, entities, player heads, chat `Component`s, translations, resource loading, hot reload and the metrics overlay. Multi-version code lives here (preprocessor for 26.1.2 / 26.2 / 26.3)."],
+            ["Core", "`net.sbo.weaveui.core`", "Everything above except the last step: DSL, components and hooks, reconciler, DOM, CSS parser and style engine, animations, layout, painting, events, the built-in controls. **Pure Kotlin without a single Minecraft import** (a unit test enforces this), so it runs in plain JUnit tests and doesn't change between Minecraft versions."],
+            ["Backend", "`net.sbo.weaveui.fabric`", "The Minecraft side: the `WeaveUIScreen` that hosts a document, input translation, the command renderer with its shaders, fonts (FreeType), images (PNG, SVG via JSVG, GIF), items, entities, player heads, chat `Component`s, translations, resource loading, hot reload and the metrics overlay. Multi-version code lives here (preprocessor for 26.1.2 / 26.2 / 26.3)."],
         ]),
         p("The glue between them is `UiRoot`: one `Document` (the tree, styles, layout, timers), one `Painter` (display "
-          "list and hit regions) and one `InteractionController` (input → events). A `GuiLibScreen` owns one `UiRoot`, "
+          "list and hit regions) and one `InteractionController` (input → events). A `WeaveUIScreen` owns one `UiRoot`, "
           "feeds it Minecraft's input and calls `frame()` once per rendered frame.")),
 
     # -----------------------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ Minecraft         GUI render states + GuiLib's shaders
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Components and the reconciler", "reconciler"),
-    raw(p("A component (`component(\"Name\") { … }`) is a function from props to virtual nodes. GuiLib keeps a "
+    raw(p("A component (`component(\"Name\") { … }`) is a function from props to virtual nodes. WeaveUI keeps a "
           "*mounted instance* for every virtual node it has rendered, forming a second tree next to the DOM:"),
         table(["Instance", "Owns"], [
             ["`HostInstance`", "One DOM `Element` and the instances of its children."],
@@ -128,7 +128,7 @@ Minecraft         GUI render states + GuiLib's shaders
     raw(p("A component instance has a plain list of hook objects. Each `useX` call takes the next slot by position: "
           "the first call on the first render creates the state cell, effect record, memo or ref; later renders get "
           "the same object back from the same slot. That's the whole trick, and it's why hooks must be called "
-          "unconditionally and in the same order. GuiLib checks the slot type on every call and throws "
+          "unconditionally and in the same order. WeaveUI checks the slot type on every call and throws "
           "`hook order changed in <Name>` if a `useState` slot is suddenly asked for a `useEffect`; more or fewer hooks "
           "than on the first render are logged as warnings."),
         table(["Hook", "Stored in its slot", "Behaviour"], [
@@ -160,12 +160,12 @@ Minecraft         GUI render states + GuiLib's shaders
           "`focus()`, `scrollTop` / `scrollLeft`, `addEventListener`. Every node also carries its `LayoutBox` (the layout "
           "result) and, for elements, its computed and animated style."),
         ul("**body** is the root and always exactly the size of the viewport; `:root` matches it.",
-           "The **overlay layer** `div#guilib-overlay` is always the last child of the body. Portals (menus, tooltips, "
+           "The **overlay layer** `div#weaveui-overlay` is always the last child of the body. Portals (menus, tooltips, "
            "modals, toasts, the select dropdown) render into containers inside it, so they paint above everything and "
            "are never clipped by scroll containers.",
            "**Controls with internal children**: an `input` or `textarea` builds its own children (text span, caret, "
            "selection, placeholder) like a shadow DOM. The reconciler leaves them alone; the control keeps them in sync "
-           "with the value. They're styled through classes like `.guilib-caret` and `input::placeholder`.",
+           "with the value. They're styled through classes like `.weaveui-caret` and `input::placeholder`.",
            "**Generated boxes** for `::before` / `::after` are real elements attached to their host but not part of "
            "`children` (so `querySelector` doesn't see them); layout and painting include them.",
            "**Replaced content**: `img`, `item`, `entity` and `player-head` elements get a content object from the "
@@ -181,7 +181,7 @@ Minecraft         GUI render states + GuiLib's shaders
           "strings, hashes, functions, blocks) and a parser that builds rules. At-rules are handled while parsing:"),
         ul("`@media` rules keep their query; they're checked at match time against the viewport (in GUI px), the "
            "GUI scale (`resolution`), hover/pointer and preference features. Nested `@media` works.",
-           "`@supports` is **evaluated once while parsing**: a condition is true when GuiLib knows the property and can "
+           "`@supports` is **evaluated once while parsing**: a condition is true when WeaveUI knows the property and can "
            "parse the value, so the rules inside are either kept or dropped.",
            "`@keyframes` and `@font-face` are collected separately (fonts are global and registered with the font "
            "manager when the stylesheet is set).",
@@ -190,12 +190,12 @@ Minecraft         GUI render states + GuiLib's shaders
         p("Each declaration is parsed into a typed value right away when it contains no `var()` (lengths, colors, "
           "keyword enums, gradient layers, transform lists …). Shorthands (`margin`, `background`, `flex`, `grid-area`, "
           "`border`, `transition` …) are expanded into their longhands."),
-        p("Sheets come in three origins: the user-agent sheet `ua.css` (GuiLib's defaults for every tag and built-in "
+        p("Sheets come in three origins: the user-agent sheet `ua.css` (WeaveUI's defaults for every tag and built-in "
           "control), your author sheets in the order you pass them, and inline `style` strings.")),
     h3("Matching selectors"),
     raw(p("All rules are put into an index keyed by the *subject* (the rightmost compound) of each selector: by id if "
           "it has one, else by its first class, else by tag name, else into a small \"universal\" list. To find the rules "
-          "for an element, GuiLib only looks at the buckets for its id, each of its classes, its tag and the universal "
+          "for an element, WeaveUI only looks at the buckets for its id, each of its classes, its tag and the universal "
           "list. With hundreds of rules, an element is usually tested against a handful."),
         p("A candidate selector is then matched **right to left** like in browsers: the subject compound against the "
           "element, then each combinator walks outwards (parent for `>`, any ancestor for a space, previous sibling for "
@@ -222,7 +222,7 @@ Minecraft         GUI render states + GuiLib's shaders
            "`calc()` with percentages stay symbolic until layout knows the reference size, `vw`/`vh`/`rem` use the "
            "document's viewport and root font size."),
         p("The result is a `ComputedStyle`: an array with one typed value per property (125 longhand properties). Two "
-          "computed styles can be compared cheaply, and GuiLib knows which properties affect layout. That decides "
+          "computed styles can be compared cheaply, and WeaveUI knows which properties affect layout. That decides "
           "what a style change costs:"),
         table(["What changed", "Consequence"], [
             ["nothing (same values)", "nothing"],
@@ -255,7 +255,7 @@ Minecraft         GUI render states + GuiLib's shaders
           "(`ease`, `cubic-bezier()`, `steps()` …), honouring delay, iteration count, direction, fill mode and "
           "play state, and writes the interpolated values. Like the cascade, transitions win over animations. The "
           "animator then reports which properties changed: only paint-only ones means repaint, anything else means "
-          "relayout of that element's path. In a `GuiLibScreen` the animation time advances at most 34 ms per frame: "
+          "relayout of that element's path. In a `WeaveUIScreen` the animation time advances at most 34 ms per frame: "
           "a slow frame (like the first one of a new screen) slows animations down instead of skipping them, so an "
           "opening animation still plays from the start."),
         p("Interpolation is per value type: colors per channel, lengths and `calc()` mixes, transform lists function by "
@@ -294,7 +294,7 @@ Minecraft         GUI render states + GuiLib's shaders
           "`fixed`); once that block knows its size, they are laid out against it, using their static position "
           "where no inset is given. Every positioned box later becomes its own paint layer.")),
     h3("Incremental layout", "incremental-layout"),
-    raw(p("Laying out a whole screen every frame would be wasteful when one element animates. GuiLib only lays out "
+    raw(p("Laying out a whole screen every frame would be wasteful when one element animates. WeaveUI only lays out "
           "what changed:"),
         ul("A change marks the node **and all its ancestors** dirty (an ancestor's size can depend on its children).",
            "Each node remembers the result of its last layouts together with their *inputs*: available width and "
@@ -309,7 +309,7 @@ Minecraft         GUI render states + GuiLib's shaders
            "Changes outside the tree (fonts, viewport, GUI scale) throw all stored results away."),
         p("The effect: an animated element in a list of 60 rows lays out 4 nodes per frame instead of 124. Every unit "
           "test runs with a verification mode that lays out everything again after each incremental pass and fails on "
-          "any difference; in game you can turn it on with `-Dguilib.layout.verify=log`.")),
+          "any difference; in game you can turn it on with `-Dweaveui.layout.verify=log`.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Painting: the display list", "painting"),
@@ -347,9 +347,9 @@ Minecraft         GUI render states + GuiLib's shaders
     h2("Drawing in Minecraft", "drawing"),
     raw(p("The command renderer converts the display list into Minecraft's GUI render states each frame. Minecraft "
           "collects those states, batches them by pipeline and texture, and draws them with its normal GUI pass, so "
-          "GuiLib composes correctly with vanilla tooltips, items and other mods' overlays."),
+          "WeaveUI composes correctly with vanilla tooltips, items and other mods' overlays."),
         ul("**Plain boxes** (no radius) become vanilla colored rectangles: background plus up to four border strips.",
-           "**Rounded boxes and borders** use GuiLib's own pipeline with a signed-distance-field fragment shader: the "
+           "**Rounded boxes and borders** use WeaveUI's own pipeline with a signed-distance-field fragment shader: the "
            "quad carries its size, four corner radii and border width, the shader computes the exact coverage per pixel. "
            "That's why corners are smooth at every scale.",
            "**Shadows** use a second shader that evaluates a Gaussian-blurred rounded rectangle analytically "
@@ -359,12 +359,12 @@ Minecraft         GUI render states + GuiLib's shaders
            "run are cached and only rebuilt when the text, font or pixel size changes. Minecraft-font runs that follow "
            "each other with the same transform, size and clip become one vanilla text state, with glyphs prepared in an "
            "earlier frame, so Minecraft places them in its layers once instead of once per run.",
-           "**Images** are textured quads; SVGs and filtered images come from GuiLib's texture caches.",
+           "**Images** are textured quads; SVGs and filtered images come from WeaveUI's texture caches.",
            "**Items, entities and player heads** are drawn with Minecraft's own renderers, mapped through the current "
            "transform.",
            "**Clips** become Minecraft's scissor stack, **transforms** its pose matrix.",
            "**Paint order**: Minecraft sorts states within a layer for batching, which could change the order of "
-           "overlapping elements. GuiLib adds its states directly to the current layer, tracks the screen areas it has "
+           "overlapping elements. WeaveUI adds its states directly to the current layer, tracks the screen areas it has "
            "drawn and moves to a new layer only when a new element overlaps an earlier one with a different batch key or "
            "after something Minecraft placed itself. This keeps the CSS order exact while big static screens still batch "
            "into a few draw calls."),
@@ -402,7 +402,7 @@ Minecraft         GUI render states + GuiLib's shaders
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Input and events", "events"),
-    raw(p("`GuiLibScreen` receives Minecraft's mouse, wheel, key and character callbacks, converts positions into the "
+    raw(p("`WeaveUIScreen` receives Minecraft's mouse, wheel, key and character callbacks, converts positions into the "
           "document's coordinates and hands them to the `InteractionController`, which keeps the interaction state "
           "and turns raw input into DOM events:"),
         ul("**Mouse move**: hit test → the hovered element and its ancestor chain. Elements that entered or left the "
@@ -422,12 +422,12 @@ Minecraft         GUI render states + GuiLib's shaders
            "**Labels** forward clicks to their control; **disabled** elements swallow input."),
         p("Dispatch follows the DOM: a **capture** phase from the body down to the target's parent (handlers "
           "registered with `capture`), the target, then **bubbling** back up for events that bubble. "
-          "`stopPropagation()` ends the walk, `preventDefault()` skips GuiLib's default action. Events are processed "
+          "`stopPropagation()` ends the walk, `preventDefault()` skips WeaveUI's default action. Events are processed "
           "immediately; the state changes they cause are flushed right after each event.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("One frame, step by step", "frame"),
-    raw(p("Each time Minecraft renders the screen, `GuiLibScreen` runs `UiRoot.frame(width, height)` and draws the "
+    raw(p("Each time Minecraft renders the screen, `WeaveUIScreen` runs `UiRoot.frame(width, height)` and draws the "
           "result. Inside:"),
         code("""
 Document.update
@@ -455,7 +455,7 @@ CommandRenderer
     raw(ul("CSS `px` are **GUI pixels**: Minecraft's scaled coordinates. At GUI scale 2 one CSS px is two physical pixels.",
            "The viewport is the screen in GUI pixels; `vw`, `vh` and `@media (width)` use it, `@media (resolution)` is "
            "the GUI scale.",
-           "With an own scale (`useScreenScale(2.5f)`, `GuiLib.open(scale = …)`) the document gets a viewport of "
+           "With an own scale (`useScreenScale(2.5f)`, `WeaveUI.open(scale = …)`) the document gets a viewport of "
            "window size ÷ scale and is drawn under an extra pose scale; mouse positions are divided by the same "
            "factor and text and SVGs are rasterized for the new pixel size, so it stays sharp at fractional scales.",
            "Layout positions are fractional; plain boxes and their borders are snapped to the pixel grid when drawn, "
@@ -465,9 +465,9 @@ CommandRenderer
     h2("Threads", "threads"),
     raw(ul("Everything that touches the tree runs on Minecraft's **render thread** (the document's UI thread).",
            "State setters are safe from any thread: off-thread calls are queued and applied at the start of the next "
-           "frame. `document.post { }` and `GuiLib.runOnUi { }` do the same for arbitrary code.",
+           "frame. `document.post { }` and `WeaveUI.runOnUi { }` do the same for arbitrary code.",
            "`useAsync` / `useFuture` / `usePromise` run work on a daemon thread pool and post results back.",
-           "Background threads of GuiLib itself: GIF decoding, the SVG warm-up at startup and the metrics overlay's JVM "
+           "Background threads of WeaveUI itself: GIF decoding, the SVG warm-up at startup and the metrics overlay's JVM "
            "queries. None of them touch the tree.",
            "The system clipboard is accessed on the render thread (`useClipboard`).")),
 
@@ -486,15 +486,15 @@ CommandRenderer
           "elements. Caches are bounded: glyph atlas pages, SVG rasters, gradient meshes, glyph runs, image filters, "
           "player profiles. Closing a screen unmounts everything (effects clean up, timers stop); the caches stay so the "
           "next screen opens quickly."),
-        p("Measured on the showcase (26.2, warmed up): a static page costs about 0.05–0.1 ms of GuiLib time per frame "
+        p("Measured on the showcase (26.2, warmed up): a static page costs about 0.05–0.1 ms of WeaveUI time per frame "
           "(almost all of it drawing), the animation page about 0.2 ms (styles 0.02, layout 0.07, display list 0.06, "
           "drawing 0.03). One frame at 60 FPS has 16.7 ms.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Built-in controls", "controls"),
     raw(p("Every control (`select`, `slider`, `tabs`, `modal`, `sortableList`, `colorPicker`, toasts …) is built from "
-          "the same public pieces you use: components, hooks, plain elements with `guilib-*` classes, portals for "
-          "anything that floats, and rules in `ua.css` that use `--guilib-*` theme variables. That's why you can restyle "
+          "the same public pieces you use: components, hooks, plain elements with `weaveui-*` classes, portals for "
+          "anything that floats, and rules in `ua.css` that use `--weaveui-*` theme variables. That's why you can restyle "
           "every part with ordinary CSS and why they follow `accent-color` and your theme."),
         p("Two controls need engine support: `input` and `textarea` manage their own child elements (text, caret, "
           "selection, placeholder), handle editing keys, the clipboard and IME text input, and position the caret "
@@ -503,20 +503,20 @@ CommandRenderer
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Development tools", "dev-tools"),
-    raw(ul("**CSS hot reload** (dev environment or `-Dguilib.hotReload=true`): for every stylesheet in use, its source "
-           "file under `src/main/resources` is found and polled twice a second; on a change all open GuiLib screens "
-           "reload their CSS without losing state. `/guilib reload` does it manually.",
+    raw(ul("**CSS hot reload** (dev environment or `-Dweaveui.hotReload=true`): for every stylesheet in use, its source "
+           "file under `src/main/resources` is found and polled twice a second; on a change all open WeaveUI screens "
+           "reload their CSS without losing state. `/weaveui reload` does it manually.",
            "**Warnings** with file, line and column for CSS problems, and for hook misuse, duplicate keys and render "
            "errors (each logged once).",
            "**Metrics overlay** (Ctrl + F12, draggable by its title bar): frame time per phase, work per second, CPU, memory, GC, leak check. It "
            "is a separate document and leaves itself out of its numbers.",
-           "**Layout verification** `-Dguilib.layout.verify=log`: compares every incremental layout with a full one "
+           "**Layout verification** `-Dweaveui.layout.verify=log`: compares every incremental layout with a full one "
            "and logs differences.",
-           "**Showcase** (`/guilib showcase`): every feature on one screen.")),
+           "**Showcase** (`/weaveui showcase`): every feature on one screen.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Source map", "source-map"),
-    raw(p("Where to find things in the repository (`src/main/kotlin/net/sbo/guilib/`):"),
+    raw(p("Where to find things in the repository (`src/main/kotlin/net/sbo/weaveui/`):"),
         table(["Path", "Responsibility"], [
             ["`core/dsl/Builder.kt`", "`NodeBuilder`, `ComponentScope`, all hooks, `State`."],
             ["`core/dsl/Tags.kt`", "Generated tag functions (edit `scripts/gen_tags.py`)."],
@@ -537,11 +537,11 @@ CommandRenderer
             ["`core/paint/GradientMesh.kt`, `Filters.kt`, `BackgroundTiles.kt`, `BorderDashes.kt`", "Gradient meshes, filter rewriting, background tiling, dashed borders."],
             ["`core/event/`", "Event types, dispatcher, interaction controller."],
             ["`core/controls/`", "Built-in controls and their internals."],
-            ["`fabric/GuiLibScreen.kt`, `GuiLib.kt`", "The Minecraft screen, the public entry points."],
+            ["`fabric/WeaveUIScreen.kt`, `WeaveUI.kt`", "The Minecraft screen, the public entry points."],
             ["`fabric/render/`", "Command renderer, pipelines and render states."],
             ["`fabric/font/`, `fabric/image/`", "FreeType fonts, glyph atlas, images."],
             ["`fabric/input/`, `fabric/entity/`, `fabric/resources/`, `fabric/debug/`", "Keys and cursors, entity rendering, stylesheet loading and hot reload, metrics overlay."],
-            ["`src/main/resources/assets/guilib/css/ua.css`", "Default styles of every tag and control, theme variables."],
-            ["`src/main/resources/assets/guilib/shaders/`", "Rounded rectangle and box shadow shaders."],
+            ["`src/main/resources/assets/weaveui/css/ua.css`", "Default styles of every tag and control, theme variables."],
+            ["`src/main/resources/assets/weaveui/shaders/`", "Rounded rectangle and box shadow shaders."],
         ])),
 ]))

@@ -1,4 +1,4 @@
-"""Content of the GuiLib documentation. Each Page is rendered by build.py."""
+"""Content of the WeaveUI documentation. Each Page is rendered by build.py."""
 from build import Page, h2, h3, raw, api, p, ul, code, note, table, shot, md, esc, VERSION
 from internals import internals
 
@@ -14,7 +14,7 @@ def common(*names):
 # Overview
 # =====================================================================================================================
 
-overview = Page("index", "GuiLib", "Overview", (
+overview = Page("index", "WeaveUI", "Overview", (
     "A UI library for Minecraft Fabric mods that works like web development: React-style components and hooks in a "
     "Kotlin DSL with HTML tag names, styled with real `.css` files."), [
     raw(code("""
@@ -26,7 +26,7 @@ val Counter = component("Counter") {
     }
 }
 
-GuiLib.open(Counter, stylesheets = listOf("mymod:ui/counter.css"))
+WeaveUI.open(Counter, stylesheets = listOf("mymod:ui/counter.css"))
 """, "kotlin", "Kotlin"), code("""
 /* src/main/resources/assets/mymod/ui/counter.css */
 body { display: flex; align-items: center; justify-content: center; }
@@ -35,11 +35,11 @@ body { display: flex; align-items: center; justify-content: center; }
 .primary:hover { background-color: #6f9cf2; }
 """, "css", "CSS"),
         '<div class="badges">' + "".join(f'<span class="badge">{esc(b)}</span>' for b in [
-            f"Version {VERSION}", "Minecraft 26.1.2, 26.2 & 26.3", "Fabric", "Kotlin", "LGPL-3.0"]) + "</div>"),
-    h2("Why GuiLib"),
-    raw(p("Developers and AI models already know HTML, React and CSS extremely well. GuiLib keeps their names and "
+            f"Version {VERSION}", "Minecraft 26.1.2, 26.2 & 26.3", "Fabric", "Kotlin", "WeaveUI License"]) + "</div>"),
+    h2("Why WeaveUI"),
+    raw(p("Developers and AI models already know HTML, React and CSS extremely well. WeaveUI keeps their names and "
           "behaviour wherever possible (`padding`, `justify-content`, `:hover`, `useState`, `onClick`, `className`, "
-          "keys, event bubbling, …), so UIs can be written quickly and correctly. Where GuiLib differs from the web it is "
+          "keys, event bubbling, …), so UIs can be written quickly and correctly. Where WeaveUI differs from the web it is "
           "documented on [Differences from the web](differences.html).")),
     raw(shot("pickers.png", "The built-in controls, rendered in-game (GUI scale 2). Click any screenshot to enlarge it.")),
     h2("Features"),
@@ -53,7 +53,7 @@ body { display: flex; align-items: center; justify-content: center; }
             ("25+ ready-made controls", "Inputs, switch, sliders, number field, selects with search, tabs, accordions, context menus, toasts, color picker, sortable lists …", "controls.html"),
         ]) + "</div>"),
     h2("Where to start"),
-    raw(ul("[Getting started](getting-started.html): add GuiLib to your mod and open your first screen.",
+    raw(ul("[Getting started](getting-started.html): add WeaveUI to your mod and open your first screen.",
            "[Components & hooks](components.html): how UIs are structured.",
            "[Elements](elements.html) and [Form controls](controls.html): everything you can put on screen.",
            "[CSS](css.html): every supported selector, value and property.",
@@ -77,9 +77,9 @@ body { display: flex; align-items: center; justify-content: center; }
 # =====================================================================================================================
 
 getting_started = Page("getting-started", "Getting started", "Overview", (
-    "Add GuiLib to a Fabric mod, write a component and a stylesheet, and open it as a screen."), [
+    "Add WeaveUI to a Fabric mod, write a component and a stylesheet, and open it as a screen."), [
     h2("Installation"),
-    raw(p("GuiLib is a Fabric mod published as `net.sbo:guilib-<mc>-fabric` to the SkyblockOverhaul Maven repository. "
+    raw(p("WeaveUI is a Fabric mod published as `net.sbo:weaveui-<mc>-fabric` to the SkyblockOverhaul Maven repository. "
           "Pick the artifact for your Minecraft version (`26.1.2-fabric`, `26.2-fabric` or `26.3-fabric`) and bundle it jar-in-jar:"),
         code(f"""
 repositories {{
@@ -90,25 +90,25 @@ repositories {{
 }}
 
 dependencies {{
-    // jar-in-jar: players don't need to install GuiLib separately
-    implementation(include("net.sbo:guilib-26.2-fabric:{VERSION}")!!)
+    // jar-in-jar: players don't need to install WeaveUI separately
+    implementation(include("net.sbo:weaveui-26.2-fabric:{VERSION}")!!)
 }}
 """, "kotlin", "build.gradle.kts"),
         p("Declare the dependency in your `fabric.mod.json`:"),
         code(f"""
 "depends": {{
-  "guilib": ">={VERSION}"
+  "weaveui": ">={VERSION}"
 }}
 """, "json", "fabric.mod.json"),
-        note("GuiLib needs `fabric-api` and `fabric-language-kotlin`. Your mod can be written in Kotlin or Java, but the "
+        note("WeaveUI needs `fabric-api` and `fabric-language-kotlin`. Your mod can be written in Kotlin or Java, but the "
              "DSL is designed for Kotlin.")),
     h2("Your first screen"),
     raw(p("A UI is a **component**: a function that builds elements with the DSL. Elements are styled with a CSS file "
           "from your mod's resources."),
         code("""
-import net.sbo.guilib.core.dom.component
-import net.sbo.guilib.core.dsl.*          // div, span, button, input, useState, …
-import net.sbo.guilib.fabric.GuiLib
+import net.sbo.weaveui.core.dom.component
+import net.sbo.weaveui.core.dsl.*          // div, span, button, input, useState, …
+import net.sbo.weaveui.fabric.WeaveUI
 
 data class Party(val id: String, val leader: String, val size: Int)
 
@@ -133,7 +133,7 @@ val App = component("App") {
 }
 
 // e.g. from a command or key binding:
-GuiLib.open(App, stylesheets = listOf("mymod:ui/parties.css"))
+WeaveUI.open(App, stylesheets = listOf("mymod:ui/parties.css"))
 """, "kotlin", "PartyScreen.kt"),
         code("""
 /* src/main/resources/assets/mymod/ui/parties.css */
@@ -149,42 +149,42 @@ body { display: flex; align-items: center; justify-content: center; }  /* body =
         note("`px` are GUI pixels and the default font size is **8px**. Typical UI text is 7–10px, so web values like "
              "`font-size: 14px` look huge. See [Differences from the web](differences.html).", "warn")),
     h2("Opening screens", "opening-screens"),
-    api("GuiLib.open", "function", "Opens a component as a Minecraft screen and returns it. Must be called on the client thread (use `GuiLib.runOnUi` otherwise).",
-        receiver=None, returns="GuiLibScreen", params=[
+    api("WeaveUI.open", "function", "Opens a component as a Minecraft screen and returns it. Must be called on the client thread (use `WeaveUI.runOnUi` otherwise).",
+        receiver=None, returns="WeaveUIScreen", params=[
             ("app", "ComponentType<Unit>", None, "The root component (without props)."),
             ("stylesheets", "List<String>", "emptyList()", "Resource locations of CSS files, e.g. `\"mymod:ui/app.css\"` → `assets/mymod/ui/app.css`."),
             ("title", "String", "app.name", "Screen title (narration)."),
             ("vanillaBackground", "Boolean", "true", "Draw Minecraft's blurred/dimmed background behind the UI (`false` = neither blur nor dark overlay)."),
             ("pauseGame", "Boolean", "false", "Pause singleplayer while open."),
             ("scale", "Float?", "null", "The screen's own GUI scale (physical pixels per CSS px, fractions like `2.5f` work), independent of Minecraft's; `null` = Minecraft's. Change it later with `useScreenScale`."),
-            ("blurBackground", "Boolean", "true", "`false` = no blur behind the screen, the dark overlay stays. Change it later with `useBackgroundBlur`. Also on `GuiLib.screen(…)`."),
-            ("metrics", "Boolean", "false", "Show the [metrics overlay](#metrics-overlay) from the start (Ctrl + F12 toggles it anyway). Also on `GuiLib.screen(…)`."),
-        ], overloads=["fun open(stylesheets: List<String> = emptyList(), title: String = \"GuiLib\", content: NodeBuilder.() -> Unit): GuiLibScreen"],
+            ("blurBackground", "Boolean", "true", "`false` = no blur behind the screen, the dark overlay stays. Change it later with `useBackgroundBlur`. Also on `WeaveUI.screen(…)`."),
+            ("metrics", "Boolean", "false", "Show the [metrics overlay](#metrics-overlay) from the start (Ctrl + F12 toggles it anyway). Also on `WeaveUI.screen(…)`."),
+        ], overloads=["fun open(stylesheets: List<String> = emptyList(), title: String = \"WeaveUI\", content: NodeBuilder.() -> Unit): WeaveUIScreen"],
         example="""
-GuiLib.open(App, stylesheets = listOf("mymod:ui/app.css"))
+WeaveUI.open(App, stylesheets = listOf("mymod:ui/app.css"))
 
 // Inline UI without declaring a component:
-GuiLib.open(listOf("mymod:ui/hello.css")) { div(className = "hello") { +"Hi!" } }
+WeaveUI.open(listOf("mymod:ui/hello.css")) { div(className = "hello") { +"Hi!" } }
 """),
-    api("GuiLib.screen", "function", "Creates the screen without opening it, e.g. to return it from a config button or ModMenu integration.",
-        receiver=None, returns="GuiLibScreen", params=[
+    api("WeaveUI.screen", "function", "Creates the screen without opening it, e.g. to return it from a config button or ModMenu integration.",
+        receiver=None, returns="WeaveUIScreen", params=[
             ("app", "ComponentType<Unit>", None, "Root component."),
             ("stylesheets", "List<String>", "emptyList()", "CSS resource locations."),
             ("title", "String", "app.name", "Screen title."),
         ]),
-    api("GuiLib.close", "function", "Closes the current screen (e.g. from a close button: `button(onClick = { GuiLib.close() })`).",
+    api("WeaveUI.close", "function", "Closes the current screen (e.g. from a close button: `button(onClick = { WeaveUI.close() })`).",
         sig="fun close()"),
-    api("GuiLib.currentScreen", "function", "The screen that is currently open, on every supported Minecraft version.",
+    api("WeaveUI.currentScreen", "function", "The screen that is currently open, on every supported Minecraft version.",
         sig="fun currentScreen(): Screen?"),
-    api("GuiLib.runOnUi", "function", "Runs a block on the client (render) thread. State setters are already thread-safe; use this for other work such as opening screens from a network callback.",
+    api("WeaveUI.runOnUi", "function", "Runs a block on the client (render) thread. State setters are already thread-safe; use this for other work such as opening screens from a network callback.",
         sig="fun runOnUi(block: () -> Unit)"),
     h2("HUD documents", "hud"),
-    api("GuiLibHud", "class", "A GuiLib document drawn on the HUD (or over any screen) instead of in a screen of its own, for overlays and trackers (since 0.12.7). "
-        "The content is laid out at its own size from the top left (inside a shrink-to-fit `.guilib-hud` box); `width` and `height` give that size in GUI px at scale 1, "
+    api("WeaveUIHud", "class", "A WeaveUI document drawn on the HUD (or over any screen) instead of in a screen of its own, for overlays and trackers (since 0.12.7). "
+        "The content is laid out at its own size from the top left (inside a shrink-to-fit `.weaveui-hud` box); `width` and `height` give that size in GUI px at scale 1, "
         "so the mod can place it, keep it on the screen or hit-test it. Paint commands are reused while nothing changes, so drawing it every frame costs little: "
         "call `render` again only when the shown data changed. `item`, `img` and `player-head` work like in screens. "
         "It gets no mouse or keyboard input, and its work is not counted in the metrics window of an open screen.",
-        receiver=None, sig="class GuiLibHud(stylesheets: List<String> = emptyList())",
+        receiver=None, sig="class WeaveUIHud(stylesheets: List<String> = emptyList())",
         params=[
             ("render(content)", "VNode or NodeBuilder.() -> Unit", None, "Shows the content, replacing what was shown before; components that stay keep their state."),
             ("draw(ctx, x, y, scale)", "GuiGraphicsExtractor, Float, Float, Float = 1f", None, "Draws it with its top left corner at GUI position (`x`, `y`). Text and SVGs are rasterized for the drawn size, so they stay sharp at any `scale`."),
@@ -194,7 +194,7 @@ GuiLib.open(listOf("mymod:ui/hello.css")) { div(className = "hello") { +"Hi!" } 
             ("unmount()", "", None, "Unmounts the content and runs effect cleanups."),
         ],
         example="""
-val hud = GuiLibHud(listOf("mymod:ui/tracker.css"))
+val hud = WeaveUIHud(listOf("mymod:ui/tracker.css"))
 
 // Whenever the data changes:
 hud.render {
@@ -210,29 +210,29 @@ hud.draw(ctx, 10f, 10f, scale = 1.5f)
         notes=["Create it once the game has started (e.g. on the first draw), not while your mod initializes: documents load fonts and stylesheets."]),
     h2("Stylesheets & resources"),
     raw(ul("CSS files live in your mod's resources and are referenced by resource location: `\"mymod:ui/app.css\"` → `src/main/resources/assets/mymod/ui/app.css`.",
-           "Several stylesheets can be passed; later ones win on equal specificity. GuiLib's built-in stylesheet (`assets/guilib/css/ua.css`) has the lowest priority, so you can override every built-in control.",
+           "Several stylesheets can be passed; later ones win on equal specificity. WeaveUI's built-in stylesheet (`assets/weaveui/css/ua.css`) has the lowest priority, so you can override every built-in control.",
            "Images (`img`, `background-image: url(...)`) use resource locations too: `\"mymod:textures/gui/logo.png\"` (PNG, SVG or animated GIF).",
            "Invalid CSS never crashes: unknown properties and values are skipped with a warning (`file:line:col`, with \"did you mean …\") in the log.")),
     h2("Development workflow"),
-    raw(ul("`/guilib showcase` opens a demo of every feature (the screenshots on this site are taken from it).",
-           "**Ctrl + F12** in any GuiLib screen shows the [metrics overlay](#metrics-overlay).",
-           "**Ctrl + Shift + C** in any GuiLib screen turns on the [CSS inspector](#css-inspector) (since 0.12.11).",
-           "In a dev environment CSS files are **hot-reloaded** from `src/main/resources` on save, no rebuild needed. `/guilib reload` reloads manually.",
+    raw(ul("`/weaveui showcase` opens a demo of every feature (the screenshots on this site are taken from it).",
+           "**Ctrl + F12** in any WeaveUI screen shows the [metrics overlay](#metrics-overlay).",
+           "**Ctrl + Shift + C** in any WeaveUI screen turns on the [CSS inspector](#css-inspector) (since 0.12.11).",
+           "In a dev environment CSS files are **hot-reloaded** from `src/main/resources` on save, no rebuild needed. `/weaveui reload` reloads manually.",
            "Warnings (unknown properties, invalid values, duplicate keys, hook misuse) are logged with file and line.")),
     h2("Metrics overlay", "metrics-overlay"),
-    raw(p("Press **Ctrl + F12** in any GuiLib screen (or open it with `GuiLib.open(App, metrics = true)`) for a small window with live numbers and 30-second graphs, sampled twice a second:"),
-        ul("**Frame (this screen):** FPS, GuiLib's time per frame split into update (styles, layout, display list) and drawing, the worst frame.",
+    raw(p("Press **Ctrl + F12** in any WeaveUI screen (or open it with `WeaveUI.open(App, metrics = true)`) for a small window with live numbers and 30-second graphs, sampled twice a second:"),
+        ul("**Frame (this screen):** FPS, WeaveUI's time per frame split into update (styles, layout, display list) and drawing, the worst frame.",
            "**Work per second:** style, layout and paint passes, nodes laid out vs. reused, DOM size, paint commands.",
            "**CPU and Memory (whole game):** process and render-thread CPU, heap, how fast the render thread allocates, garbage collections.",
            "**Leak check:** old-generation memory after the last GC. Click *GC now*, use your UI for a while, click *GC now* again: the value should stay near +0 MB.",
            "**Caches:** glyph atlas and image caches."),
-        p("Drag it by its title bar; it remembers its position until the game closes. The window measures itself out: it is a separate document whose work isn't counted, so Frame, Work and DOM show your screen only (the ⓘ next to the title explains this). Turn the shortcut off with `GuiLibScreen.METRICS_SHORTCUT = false`; toggle it from code with `screen.showMetrics`.")),
+        p("Drag it by its title bar; it remembers its position until the game closes. The window measures itself out: it is a separate document whose work isn't counted, so Frame, Work and DOM show your screen only (the ⓘ next to the title explains this). Turn the shortcut off with `WeaveUIScreen.METRICS_SHORTCUT = false`; toggle it from code with `screen.showMetrics`.")),
     h2("CSS inspector", "css-inspector"),
-    raw(p("Press **Ctrl + Shift + C** in any GuiLib screen (since 0.12.11), like *inspect element* in a browser. It is meant for you while styling, and for your players when you let them write their own CSS (see [useStylesheet](components.html#usestylesheet)):"),
-        ul("The element under the mouse gets a frame, a box shows its selector (`button#go.btn.primary`), the path from the body to it and the rules that match it with `file:line`, in cascade order: the last one wins at the same specificity. GuiLib's own `ua.css` rules are left out.",
+    raw(p("Press **Ctrl + Shift + C** in any WeaveUI screen (since 0.12.11), like *inspect element* in a browser. It is meant for you while styling, and for your players when you let them write their own CSS (see [useStylesheet](components.html#usestylesheet)):"),
+        ul("The element under the mouse gets a frame, a box shows its selector (`button#go.btn.primary`), the path from the body to it and the rules that match it with `file:line`, in cascade order: the last one wins at the same specificity. WeaveUI's own `ua.css` rules are left out.",
            "**Left click** copies the selector, **right click** the whole path to the clipboard. Clicks don't reach the UI while it is on, the mouse wheel still scrolls.",
            "**Ctrl + Shift + C** again or **Escape** turns it off. The box moves to the top when the mouse is in the lower half."),
-        p("Like the metrics overlay it is its own document, so the screen's CSS can't hide or restyle it. Turn the shortcut off with `GuiLibScreen.INSPECTOR_SHORTCUT = false`; toggle it from code with `screen.inspecting`. `Inspector.selectorOf`, `pathOf` and `matchingRules` (in `net.sbo.guilib.core.debug`) give the same information for your own tools.")),
+        p("Like the metrics overlay it is its own document, so the screen's CSS can't hide or restyle it. Turn the shortcut off with `WeaveUIScreen.INSPECTOR_SHORTCUT = false`; toggle it from code with `screen.inspecting`. `Inspector.selectorOf`, `pathOf` and `matchingRules` (in `net.sbo.weaveui.core.debug`) give the same information for your own tools.")),
 ])
 
 # =====================================================================================================================
@@ -262,7 +262,7 @@ val Header = component("Header") {
     raw(p("Render a component inside any DSL block by calling it: `Name(props, key = …)` or `Name(key = …)` for components without props. "
           "The `name` shows up in warnings and error messages.")),
     h3("Keys & lists"),
-    raw(p("When rendering lists, give every item a stable `key` (any value with a sensible `equals`). Keys let GuiLib keep the "
+    raw(p("When rendering lists, give every item a stable `key` (any value with a sensible `equals`). Keys let WeaveUI keep the "
           "right state, focus and animations attached to the right item when the list changes, exactly like React."),
         code("for (party in parties) PartyRow(party, key = party.id)\nfor (name in names) div(key = name) { +name }")),
     h3("Text"),
@@ -279,7 +279,7 @@ div(className = "a, b")                   // wrong: classes "a," and "b"''')),
     raw(p("Every `{ }` block of the DSL is a `NodeBuilder`, and all tags (`div`, `span`, `button`, …) are extension functions "
           "on it. To move part of a UI into its own function, declare the function on `NodeBuilder` too. Call it inside any "
           "block and the elements it creates end up there. Parameters decide what it renders."),
-        code("""import net.sbo.guilib.core.dsl.NodeBuilder
+        code("""import net.sbo.weaveui.core.dsl.NodeBuilder
 
 fun NodeBuilder.renderGraph(values: List<Int>) {
     div(className = "graph") {
@@ -344,7 +344,7 @@ useEffect(partyId) {                          // whenever partyId changes
     api("useInterval", "hook", "Calls the callback every `ms` milliseconds while mounted. Always calls the latest lambda, so it sees current state.",
         receiver="ComponentScope", sig="fun useInterval(ms: Long, callback: () -> Unit)",
         example="useInterval(1000) { elapsed++ }"),
-    api("useAsync", "hook", "Loads data without blocking the game: runs `load` on a GuiLib background thread after mount and whenever one of `keys` changes, then re-renders with the result. Returns `Async<T>`: `loading`, `value` (the last successful result, kept while a reload runs), `error`, `isSuccess`, `reload()`. Results of outdated loads (keys changed, component unmounted) are dropped. `load` runs on another thread: never touch the UI in it.",
+    api("useAsync", "hook", "Loads data without blocking the game: runs `load` on a WeaveUI background thread after mount and whenever one of `keys` changes, then re-renders with the result. Returns `Async<T>`: `loading`, `value` (the last successful result, kept while a reload runs), `error`, `isSuccess`, `reload()`. Results of outdated loads (keys changed, component unmounted) are dropped. `load` runs on another thread: never touch the UI in it.",
         receiver="ComponentScope", sig="""fun <T> useAsync(vararg keys: Any?, load: () -> T): Async<T>
 fun <T> useFuture(vararg keys: Any?, start: () -> CompletableFuture<T>): Async<T>
 fun <T> usePromise(vararg keys: Any?, start: (resolve: (T) -> Unit, reject: (Throwable) -> Unit) -> Unit): Async<T>""",
@@ -394,7 +394,7 @@ val Toolbar = component("Toolbar") {
         receiver="ComponentScope", sig="fun <T> useContext(context: Context<T>): T"),
     h2("Translations", "translations"),
     api("useTranslation", "hook", ["Translates keys from the game's language files (`assets/<modid>/lang/<lang>.json`) like `I18n.get`. The component re-renders when the language changes or resource packs reload. Missing keys return the key.",
-                                   "`t.language` is the language code (`en_us`), `t.has(key)` checks a key. Import from `net.sbo.guilib.fabric`."],
+                                   "`t.language` is the language code (`en_us`), `t.has(key)` checks a key. Import from `net.sbo.weaveui.fabric`."],
         receiver="ComponentScope", sig="fun useTranslation(): Translator",
         example="""
 val t = useTranslation()
@@ -405,7 +405,7 @@ text(Component.translatable("mymod.gui.hint").withStyle(ChatFormatting.GRAY))
     h2("Document & misc"),
     api("useDocument", "hook", "The `Document` of the screen: `viewportWidth` / `viewportHeight`, `focusedElement`, `focus(el)`, `addEventListener`, `setTimeout` / `setInterval`, `post { }`.",
         receiver="ComponentScope", sig="fun useDocument(): Document"),
-    api("useScreenScale", "hook", "Gives the screen its own GUI scale while the component is mounted, independent of Minecraft's (`null` = Minecraft's, fractions like `2.5f` work). The whole document is laid out and drawn with it, portals (modals, tooltips, menus, toasts) included: the viewport is the window size / scale, `vw` / `vh` and `@media (resolution)` follow, text and SVGs are re-rasterized for the new pixel size so they stay sharp. Changing it re-lays out at once, without reopening. Restored on unmount. Outside components: `GuiLib.currentDocument()?.scale = 2.5f`. Note: the `minecraft` font is a pixel font and looks uneven at fractional scales; Minecraft's own item tooltips keep Minecraft's scale.",
+    api("useScreenScale", "hook", "Gives the screen its own GUI scale while the component is mounted, independent of Minecraft's (`null` = Minecraft's, fractions like `2.5f` work). The whole document is laid out and drawn with it, portals (modals, tooltips, menus, toasts) included: the viewport is the window size / scale, `vw` / `vh` and `@media (resolution)` follow, text and SVGs are re-rasterized for the new pixel size so they stay sharp. Changing it re-lays out at once, without reopening. Restored on unmount. Outside components: `WeaveUI.currentDocument()?.scale = 2.5f`. Note: the `minecraft` font is a pixel font and looks uneven at fractional scales; Minecraft's own item tooltips keep Minecraft's scale.",
         receiver="ComponentScope", sig="fun useScreenScale(scale: Float?)",
         example="""
 var scale by useState<Float?>(null)
@@ -414,7 +414,7 @@ useScreenScale(scale)
 slider(value = scale ?: 2f, min = 1f, max = 4f, step = 0.25f, onChangeEnd = { scale = it }, showValue = true)
 button(onClick = { scale = null }) { +"Minecraft scale" }
 """),
-    api("useBackgroundBlur", "hook", "Turns Minecraft's blur behind the screen on or off while the component is mounted; the dark overlay stays (open with `vanillaBackground = false` to drop both). Changes apply at once, so it can be bound to a settings switch. Restored on unmount. Also `GuiLib.open(App, blurBackground = false)`; outside components: `GuiLib.currentDocument()?.backgroundBlur = false`.",
+    api("useBackgroundBlur", "hook", "Turns Minecraft's blur behind the screen on or off while the component is mounted; the dark overlay stays (open with `vanillaBackground = false` to drop both). Changes apply at once, so it can be bound to a settings switch. Restored on unmount. Also `WeaveUI.open(App, blurBackground = false)`; outside components: `WeaveUI.currentDocument()?.backgroundBlur = false`.",
         receiver="ComponentScope", sig="fun useBackgroundBlur(enabled: Boolean)",
         example="""
 var blur by useState(settings.blurBackground)
@@ -432,24 +432,24 @@ useBodyClass("font-mc", settings.minecraftFont)
         example="""
 useBodyStyle("--accent", accentColor)   // CSS: .button { background: var(--accent) }
 """),
-    api("useStylesheet", "hook", "Adds a stylesheet given as text after the screen's own stylesheets while mounted (since 0.12.11), like a `<link>` added to the page, e.g. CSS your players write in a config file. It wins over the screen's CSS at the same specificity, stays through `/guilib reload`, and a new text replaces it live; `null` adds nothing. Mistakes are logged with `source` and the line like in any stylesheet. `url()` in it only reaches resources, nothing from disk or the internet. With several, a higher `order` comes later and wins, also when a lower one is replaced later; the same order keeps the order they were added in. It returns the parsed sheet: `problems` lists every mistake as `source:line:col: message`, every time it is parsed (the log shows each message only once), so you can show them to the player. `Stylesheet.parse(…).problems` works the same without a hook. Without a hook: `document.addStylesheet(sheet, order)` returns a function that removes it again.",
+    api("useStylesheet", "hook", "Adds a stylesheet given as text after the screen's own stylesheets while mounted (since 0.12.11), like a `<link>` added to the page, e.g. CSS your players write in a config file. It wins over the screen's CSS at the same specificity, stays through `/weaveui reload`, and a new text replaces it live; `null` adds nothing. Mistakes are logged with `source` and the line like in any stylesheet. `url()` in it only reaches resources, nothing from disk or the internet. With several, a higher `order` comes later and wins, also when a lower one is replaced later; the same order keeps the order they were added in. It returns the parsed sheet: `problems` lists every mistake as `source:line:col: message`, every time it is parsed (the log shows each message only once), so you can show them to the player. `Stylesheet.parse(…).problems` works the same without a hook. Without a hook: `document.addStylesheet(sheet, order)` returns a function that removes it again.",
         receiver="ComponentScope", sig="fun useStylesheet(css: String?, source: String = \"<useStylesheet>\", order: Int = 0): Stylesheet?",
         example="""
 val file = File(configDir, "user.css")
 val sheet = useStylesheet(file.takeIf { it.isFile }?.readText(), "user.css")
 sheet?.problems?.forEach { div { +it } }   // e.g. "user.css:3:5: unknown property 'colr'; did you mean 'color'?"
 """),
-    api("Element.classList / setStyleProperty", "function", "Change an element's classes and inline style like in the DOM: `classList.add(…)`, `remove(…)`, `toggle(name, force)`, `replace(old, new)`, `inlineStyle = \"…\"`, `setStyleProperty(name, value)`, `removeStyleProperty(name)`, `getStyleProperty(name)`. Meant for `useDocument().body`; from outside the UI use `GuiLib.currentDocument()?.body` on the render thread. On an element you render with `className` / `style`, the next render sets them back (like React).",
+    api("Element.classList / setStyleProperty", "function", "Change an element's classes and inline style like in the DOM: `classList.add(…)`, `remove(…)`, `toggle(name, force)`, `replace(old, new)`, `inlineStyle = \"…\"`, `setStyleProperty(name, value)`, `removeStyleProperty(name)`, `getStyleProperty(name)`. Meant for `useDocument().body`; from outside the UI use `WeaveUI.currentDocument()?.body` on the render thread. On an element you render with `className` / `style`, the next render sets them back (like React).",
         receiver="Element", sig="""val classList: ClassList   // Set<String> + add / remove / toggle / replace
 var inlineStyle: String?
 fun setStyleProperty(property: String, value: String?)
 fun removeStyleProperty(property: String)
 fun getStyleProperty(property: String): String?
 
-fun GuiLib.currentDocument(): Document?""",
+fun WeaveUI.currentDocument(): Document?""",
         example="""
 // After a config change, outside any component:
-GuiLib.runOnUi { GuiLib.currentDocument()?.body?.classList?.toggle("font-mc", config.minecraftFont) }
+WeaveUI.runOnUi { WeaveUI.currentDocument()?.body?.classList?.toggle("font-mc", config.minecraftFont) }
 """),
     api("useToast", "hook", "The toaster of this screen, for short notifications. See [Toasts](overlays.html#usetoast).",
         receiver="ComponentScope", sig="fun useToast(): Toaster"),
@@ -506,7 +506,7 @@ div(className = "card", id = "main", style = "padding: 4px", title = "A card", o
         ["`hr`", "block", "Thin divider line."],
         ["`span` `a` `strong` `b` `em` `i` `small` `sub` `sup` `code` `label`", "inline", "`b`/`strong` bold, `em`/`i` italic, `small` 0.85em, `sub`/`sup` subscript/superscript (0.75em, shifted), `code` Minecraft font. `label` forwards clicks to the first input/select/button inside."],
         ["`br`", "–", "Line break inside text."],
-        ["`text(component)`", "inline", "A Minecraft `Component` (chat message, item name, `Component.translatable`): colors incl. RGB, bold/italic/underline/strikethrough, `show_text` hover events as tooltips, `show_item` hover events as Minecraft's item tooltip (`text(stack.displayName)` = an item link like in chat), click events (links, commands, copy) like in chat. `span.guilib-text`, clickable parts `.guilib-text-link`."],
+        ["`text(component)`", "inline", "A Minecraft `Component` (chat message, item name, `Component.translatable`): colors incl. RGB, bold/italic/underline/strikethrough, `show_text` hover events as tooltips, `show_item` hover events as Minecraft's item tooltip (`text(stack.displayName)` = an item link like in chat), click events (links, commands, copy) like in chat. `span.weaveui-text`, clickable parts `.weaveui-text-link`."],
         ["`button`", "inline-flex", "Centered content, `disabled`. Enter/Space activate a focused button. Disabled elements get no mouse events."],
     ])),
     h2("Tables", "tables"),
@@ -544,8 +544,8 @@ table(className = "party") {
         p("A `tr` or `td` without its wrapper gets an implicit one (without a box). Not supported: `col` backgrounds, "
           "`visibility: collapse`, `empty-cells`; a `rowspan` cell is painted before the later rows it covers, so a "
           "background on those rows hides its lower part.")),
-    h2("GuiLib tags"),
-    api("scroll", "GuiLib tag", "A block element with `overflow: auto` and a thin scrollbar. Any element with `overflow: auto/scroll` scrolls as well; `scroll` is a convenient default. Scrollbars can be dragged with the mouse (since 0.12.2); a press on the track moves the thumb there and keeps dragging. PageUp/PageDown scroll by most of a page and Home/End jump to the top/bottom (since 0.12.3): the container around the focused element, else the one under the mouse, else the biggest one.",
+    h2("WeaveUI tags"),
+    api("scroll", "WeaveUI tag", "A block element with `overflow: auto` and a thin scrollbar. Any element with `overflow: auto/scroll` scrolls as well; `scroll` is a convenient default. Scrollbars can be dragged with the mouse (since 0.12.2); a press on the track moves the thumb there and keeps dragging. PageUp/PageDown scroll by most of a page and Home/End jump to the top/bottom (since 0.12.3): the container around the focused element, else the one under the mouse, else the biggest one.",
         sig="fun NodeBuilder.scroll(className: String? = null, …, children: NodeBuilder.() -> Unit)",
         example="""
 scroll(className = "list", style = "max-height: 120px") {
@@ -569,20 +569,20 @@ scroll(className = "list", style = "max-height: 120px") {
 button(className = "refresh") { img("mymod:icons/refresh.svg"); +"Refresh" }
 """, "kotlin", "Kotlin"), code("""
 .refresh img { width: 9px; height: 9px; }
-.refresh:hover { color: var(--guilib-accent); }   /* text and icon turn blue together */
+.refresh:hover { color: var(--weaveui-accent); }   /* text and icon turn blue together */
 .light-theme .refresh { color: #1f2328; }           /* the same file on a light background */
 """, "css"), shot("svg-tint.png", "One refresh.svg in six colors, the light button hovered (Showcase → Images)"),
-        note("Browsers don't pass `color` into `<img>` SVGs (only into inline SVG); GuiLib does, for `img` and "
+        note("Browsers don't pass `color` into `<img>` SVGs (only into inline SVG); WeaveUI does, for `img` and "
              "`background-image: url(…)`. Parts with a fixed color stay as they are, and a `color` attribute on the root "
              "`<svg>` wins. Each color is rasterized once and cached, so animating `color` on a big SVG costs a "
              "re-rasterization per frame.")),
-    api("item", "GuiLib tag", "Renders a Minecraft item stack like in an inventory slot (16×16 by default; size it with CSS). Needs a loaded world.",
+    api("item", "WeaveUI tag", "Renders a Minecraft item stack like in an inventory slot (16×16 by default; size it with CSS). Needs a loaded world.",
         params=[("stack", "ItemStack", None, "The item stack (typed `Any` so the core stays Minecraft-free)."),
                 ("decorations", "Boolean", "true", "Show count and durability bar."),
                 ("tooltip", "Boolean", "false", "Show Minecraft's item tooltip (name, lore, enchantments …) while the icon is hovered, like in an inventory.")] + common("className", "id", "style", "key"),
         example='item(ItemStack(Items.DIAMOND_SWORD), tooltip = true, style = "width: 32px; height: 32px")',
         img=("items.png", "Item icons at different sizes, with decorations")),
-    api("entity", "GuiLib tag", "Renders a living entity scaled to fit its box, like the inventory player model (48×72 by default). Scrolling, clipping, `scale()` and `useScreenScale` work; inside `rotate()` / `skew()` the model stays upright.",
+    api("entity", "WeaveUI tag", "Renders a living entity scaled to fit its box, like the inventory player model (48×72 by default). Scrolling, clipping, `scale()` and `useScreenScale` work; inside `rotate()` / `skew()` the model stays upright.",
         params=[("entity", "LivingEntity", None, "The entity, e.g. a `FakePlayer`."),
                 ("followMouse", "Boolean", "false", "Look at the mouse cursor."),
                 ("lookX", "Float", "0f", "Look offset in px when not following the mouse."),
@@ -596,13 +596,13 @@ div(className = "models") {
     notch?.let { entity(it, lookX = -20f) }
 }
 """, img=("entities.png", "Player models: the local player following the mouse, and a player by name")),
-    api("FakePlayer", "class", "Client-side player entities for `entity(...)` (package `net.sbo.guilib.fabric.entity`). Every factory returns `null` when no world is loaded, so create them once with `useMemo`. Skins are resolved asynchronously.",
+    api("FakePlayer", "class", "Client-side player entities for `entity(...)` (package `net.sbo.weaveui.fabric.entity`). Every factory returns `null` when no world is loaded, so create them once with `useMemo`. Skins are resolved asynchronously.",
         receiver=None, sig="""FakePlayer.ofLocalPlayer(): FakePlayer?
 FakePlayer.of(name: String): FakePlayer?
 FakePlayer.of(uuid: UUID): FakePlayer?
 FakePlayer.of(profile: GameProfile): FakePlayer?
 FakePlayer.of(player: AbstractClientPlayer): FakePlayer?"""),
-    api("playerHead", "GuiLib tag", "A player's face like in the tab list (16×16 by default), scaled to its box. The skin loads in the background (the default skin is shown until then); no world is needed. With a `UUID`, a lookup Mojang refused because of its rate limit is tried again with growing waits, so the head does not keep the default skin (since 0.12.8). Only heads that are drawn are retried, one lookup at a time for all heads, and a refused lookup pauses all of them (since 0.12.15). The CSS tag selector is `player-head`.",
+    api("playerHead", "WeaveUI tag", "A player's face like in the tab list (16×16 by default), scaled to its box. The skin loads in the background (the default skin is shown until then); no world is needed. With a `UUID`, a lookup Mojang refused because of its rate limit is tried again with growing waits, so the head does not keep the default skin (since 0.12.8). Only heads that are drawn are retried, one lookup at a time for all heads, and a refused lookup pauses all of them (since 0.12.15). The CSS tag selector is `player-head`.",
         params=[("player", "Any", None, "A name (`String`), `UUID`, `GameProfile`, `ResolvableProfile` or `AbstractClientPlayer`."),
                 ("hat", "Boolean", "true", "Draw the hat layer.")] + common("className", "id", "style", "key"),
         example="""
@@ -641,8 +641,8 @@ controls = Page("controls", "Form controls", "Reference", (
     "state in `onChange`."), [
     raw(note("**Controlled components:** `input(value = name, onChange = { name = it.value })`. The control shows exactly "
              "what you pass; `onChange` fires on every edit (React semantics, not the DOM `change` event). Every control "
-             "is built from plain elements with `guilib-*` classes, so you can restyle it in your own CSS. The accent color "
-             "comes from `--guilib-accent`.", "info"),
+             "is built from plain elements with `weaveui-*` classes, so you can restyle it in your own CSS. The accent color "
+             "comes from `--weaveui-accent`.", "info"),
         shot("forms.png", "Text inputs, select, checkbox, switches and sliders")),
     h2("Text"),
     api("input", "tag", "Single-line text field (`text`, `password`, `number`) or checkbox. Supports a blinking caret, mouse and Shift+arrow selection, double-click word selection and Ctrl/Cmd+A/C/X/V with the system clipboard. Typed `§` is shown literally. `text-align: center` / `right` aligns the text, placeholder and caret.",
@@ -657,7 +657,7 @@ controls = Page("controls", "Form controls", "Reference", (
                 ("onInput", "((InputEvent) -> Unit)?", "null", "Same as `onChange`.")] + common("className", "id", "style", "key"),
         keys="Arrows, Ctrl+arrows (words), Home/End, Backspace/Delete (Ctrl: words), Ctrl+A/C/X/V, first Escape blurs",
         example='input(value = name, onChange = { name = it.value }, placeholder = "Your IGN", maxLength = 16)',
-        css=["input", ".guilib-input-text", ".guilib-placeholder", ".guilib-caret", ".guilib-selection"]),
+        css=["input", ".weaveui-input-text", ".weaveui-placeholder", ".weaveui-caret", ".weaveui-selection"]),
     api("textarea", "function", "Multi-line text field with word wrap. Enter inserts a line break; it scrolls vertically when the text is taller than `rows` lines. `text-align: center` / `right` aligns every line.",
         params=[("value", "String?", "null", "Controlled text (with `\\n` line breaks)."),
                 ("onChange", "((InputEvent) -> Unit)?", "null", "Every edit; `it.value`."),
@@ -674,7 +674,7 @@ controls = Page("controls", "Form controls", "Reference", (
 var note by useState("")
 textarea(value = note, onChange = { note = it.value }, placeholder = "Describe your party…", rows = 4, maxLength = 256, maxLines = 4)
 span(className = "muted") { +"${note.length}/256" }
-""", css=["textarea", ".guilib-textarea-line", ".guilib-placeholder", ".guilib-caret", ".guilib-selection"],
+""", css=["textarea", ".weaveui-textarea-line", ".weaveui-placeholder", ".weaveui-caret", ".weaveui-selection"],
         img=("textarea.png", "A textarea with two lines (and toasts in the corner)")),
     h2("Toggles"),
     api("checkbox", "function", "A `label` with an `input(type = \"checkbox\")` and optional text. Clicking the text toggles too.",
@@ -683,7 +683,7 @@ span(className = "muted") { +"${note.length}/256" }
                 ("label", "String?", "null", "Text next to the box."),
                 ("disabled", "Boolean", "false", "")] + common("className", "key"),
         example='checkbox(checked = agree, onChange = { agree = it.checked }, label = "Show me in the party finder")',
-        css=["input[type=checkbox]", ".guilib-check", ".guilib-checkbox"]),
+        css=["input[type=checkbox]", ".weaveui-check", ".weaveui-checkbox"]),
     api("switch", "function", "An animated on/off switch (sliding pill). Same `onChange` as `checkbox`.",
         params=[("checked", "Boolean", None, "Current state."),
                 ("onChange", "((InputEvent) -> Unit)?", "null", "`it.checked` is the new state."),
@@ -693,7 +693,7 @@ span(className = "muted") { +"${note.length}/256" }
         example="""
 var sounds by useState(true)
 switch(checked = sounds, onChange = { sounds = it.checked }, label = "Sounds")
-""", css=[".guilib-switch", ".checked", ".guilib-switch-track", ".guilib-switch-thumb", ".guilib-switch-label"]),
+""", css=[".weaveui-switch", ".checked", ".weaveui-switch-track", ".weaveui-switch-thumb", ".weaveui-switch-label"]),
     h2("Sliders & numbers"),
     api("slider", "function", ["A range slider like `<input type=\"range\">`. There are `Float` and `Int` overloads; the type of `value` picks one.",
                                "`onChange` fires for every new value while dragging; `onChangeEnd` once with the final value on release or after a key press. Save settings in `onChangeEnd`."],
@@ -714,9 +714,9 @@ slider(value = volume, onChange = { volume = it }, step = 5f, showValue = true, 
 
 var range by useState(12)
 slider(value = range, onChange = { range = it }, min = 1, max = 32, showValue = true, format = { "$it chunks" })
-""", css=[".guilib-slider", ".dragging", ".guilib-slider-track", ".guilib-slider-rail", ".guilib-slider-fill",
-          ".guilib-slider-thumb", ".guilib-slider-field", ".guilib-slider-value"],
-        notes=["The slider is 100px wide by default; set the width with `style` or on `.guilib-slider`."]),
+""", css=[".weaveui-slider", ".dragging", ".weaveui-slider-track", ".weaveui-slider-rail", ".weaveui-slider-fill",
+          ".weaveui-slider-thumb", ".weaveui-slider-field", ".weaveui-slider-value"],
+        notes=["The slider is 100px wide by default; set the width with `style` or on `.weaveui-slider`."]),
     api("rangeSlider", "function", "A slider with two thumbs selecting a range, e.g. a filter \"kills between 5,000 and 20,000\". A press moves the nearer thumb; the thumbs can't pass each other. `Float` and `Int` overloads.",
         params=[("low", "Float / Int", None, "Lower end of the range."),
                 ("high", "Float / Int", None, "Upper end."),
@@ -731,7 +731,7 @@ slider(value = range, onChange = { range = it }, min = 1, max = 32, showValue = 
 var kills by useState(5000 to 20000)
 rangeSlider(low = kills.first, high = kills.second, onChange = { lo, hi -> kills = lo to hi },
             min = 0, max = 50000, step = 500, showValue = true, format = { "%,d".format(it) })
-""", css=[".guilib-range-slider", ".guilib-slider-thumb.low", ".guilib-slider-thumb.high", "+ all .guilib-slider-* classes"]),
+""", css=[".weaveui-range-slider", ".weaveui-slider-thumb.low", ".weaveui-slider-thumb.high", "+ all .weaveui-slider-* classes"]),
     api("numberInput", "function", "A number field with − and + buttons that keeps the value within `min..max`. Values inside the range are reported while typing; anything else is clamped when the field loses focus or on Enter. Typing accepts the shorthand `100k`, `1.5m`, `2,5k` or `1b` (k = thousand, m = million, b = billion, any case, `.` or `,` as decimal mark): the text stays as typed while editing and becomes the number (`100000`) on blur or Enter; invalid text goes back to the last value. `Int` and `Double` overloads (the `Double` one shows as many decimals as `step`). With `allowEmpty = true` the value is an `Int?` / `Double?`: `null` shows an empty field with the placeholder, clearing the field reports `null`, + on an empty field starts at `step` (at least `min`), − on an empty field does nothing, and − at `min` empties the field again.",
         params=[("value", "Int / Double", None, "Current value."),
                 ("onChange", "((Int) -> Unit)?", "null", "New, clamped value (`Int?` with `allowEmpty`)."),
@@ -760,7 +760,7 @@ numberInput(value = budget, onChange = { budget = it }, min = 0.0, step = 100_00
 
 var minCata by useState<Int?>(null)   // empty = no requirement
 numberInput(value = minCata, onChange = { minCata = it }, allowEmpty = true, min = 0, max = 50, placeholder = "any")
-""", css=[".guilib-number", ".guilib-number-input", ".guilib-number-dec", ".guilib-number-inc"]),
+""", css=[".weaveui-number", ".weaveui-number-input", ".weaveui-number-dec", ".weaveui-number-inc"]),
     h2("Choices"),
     api("select", "function", "A dropdown. The menu opens in a portal, so it's never clipped by scroll containers. With `searchable = true` the menu starts with a search field that filters the options while typing (case-insensitive, by label or value; `§` codes are ignored).",
         params=[("value", "String?", None, "Selected option value."),
@@ -769,7 +769,7 @@ numberInput(value = minCata, onChange = { minCata = it }, allowEmpty = true, min
                 ("placeholder", "String?", "null", "Shown when nothing is selected."),
                 ("searchable", "Boolean", "false", "Add a search field to the menu."),
                 ("searchPlaceholder", "String?", "null", "Placeholder of the search field (default \"Search…\")."),
-                ("options", "SelectBuilder.() -> Unit", None, "`option(value, label, disabled = false, title = null)` or `option(value) { +\"Label\" }`. `title` is a tooltip for that entry, shown above the open menu. `className` / `style` go on the menu entry and on its label in the box while chosen (`.guilib-select-chosen`, one span per chosen entry of a `multiSelect`), e.g. to color item names by rarity; labels also take `§` codes. The same `option` works in `multiSelect`, `radioGroup`, `segmented` and `chips`.")] + C,
+                ("options", "SelectBuilder.() -> Unit", None, "`option(value, label, disabled = false, title = null)` or `option(value) { +\"Label\" }`. `title` is a tooltip for that entry, shown above the open menu. `className` / `style` go on the menu entry and on its label in the box while chosen (`.weaveui-select-chosen`, one span per chosen entry of a `multiSelect`), e.g. to color item names by rarity; labels also take `§` codes. The same `option` works in `multiSelect`, `radioGroup`, `segmented` and `chips`.")] + C,
         keys="ArrowUp/Down open and move, Enter/Space choose, Escape closes; typing goes to the search field",
         example="""
 select(value = mode, onChange = { mode = it.value }) {
@@ -781,8 +781,8 @@ select(value = mode, onChange = { mode = it.value }) {
 select(value = item, onChange = { item = it.value }, placeholder = "Search an item…", searchable = true) {
     for (i in items) option(i.id, i.displayName)    // labels may contain § codes
 }
-""", css=["select", ".guilib-select-value", ".guilib-select-chosen", ".guilib-select-arrow", ".guilib-select-menu", ".guilib-select-search",
-          ".guilib-select-empty", ".guilib-option", ".selected", ".highlighted", ".disabled"],
+""", css=["select", ".weaveui-select-value", ".weaveui-select-chosen", ".weaveui-select-arrow", ".weaveui-select-menu", ".weaveui-select-search",
+          ".weaveui-select-empty", ".weaveui-option", ".selected", ".highlighted", ".disabled"],
         img=("select-search.png", "A searchable select")),
     api("multiSelect", "function", "A dropdown for choosing several options. Each option has a check mark, the menu stays open while toggling and the box shows the chosen labels (each keeps its option's `className` / `style`, see `select`).",
         params=[("values", "List<String>", None, "Selected values."),
@@ -797,7 +797,7 @@ var cats by useState(listOf<String>())
 multiSelect(values = cats, onChange = { cats = it }, placeholder = "All categories", searchable = true) {
     option("dungeons", "Dungeons"); option("kuudra", "Kuudra"); option("fishing", "Fishing")
 }
-""", css=["select.multiple", ".guilib-option-check", "+ select classes"],
+""", css=["select.multiple", ".weaveui-option-check", "+ select classes"],
         img=("multiselect.png", "multiSelect with search, filtered by \"i\"")),
     api("radioGroup", "function", "Radio buttons (one of several). Like native radios, the selected radio is the Tab stop and the arrow keys move the selection.",
         params=[("value", "String?", None, "Selected value."),
@@ -810,7 +810,7 @@ multiSelect(values = cats, onChange = { cats = it }, placeholder = "All categori
 radioGroup(value = size, onChange = { size = it }) {
     option("1", "Solo"); option("2", "Duo"); option("3", "Trio"); option("5", "Full")
 }
-""", css=[".guilib-radio-group", ".vertical", ".guilib-radio", ".checked", ".guilib-radio-dot", ".guilib-radio-label"]),
+""", css=[".weaveui-radio-group", ".vertical", ".weaveui-radio", ".checked", ".weaveui-radio-dot", ".weaveui-radio-label"]),
     api("segmented", "function", "Segmented buttons: one of several, joined into a bar with a highlight that slides to the selected segment. Same API as `radioGroup`.",
         params=[("value", "String?", None, "Selected value."),
                 ("onChange", "((String) -> Unit)?", "null", "The chosen value."),
@@ -821,7 +821,7 @@ radioGroup(value = size, onChange = { size = it }) {
 segmented(value = tier, onChange = { tier = it }) {
     option("t1", "Basic"); option("t2", "Hot"); option("t3", "Burning"); option("t4", "Fiery"); option("t5", "Infernal")
 }
-""", css=[".guilib-segmented", ".guilib-segment", ".selected", ".guilib-segment-indicator"]),
+""", css=[".weaveui-segmented", ".weaveui-segment", ".selected", ".weaveui-segment-indicator"]),
     api("chips", "function", "Toggleable chips for picking several options, e.g. filters. A nicer alternative to `multiSelect` for a handful of options.",
         params=[("values", "List<String>", None, "Selected values."),
                 ("onChange", "((List<String>) -> Unit)?", "null", "New selection, in option order."),
@@ -831,7 +831,7 @@ segmented(value = tier, onChange = { tier = it }) {
 chips(values = fishing, onChange = { fishing = it }) {
     option("trophy", "Trophy"); option("lava", "Lava"); option("water", "Water")
 }
-""", css=[".guilib-chips", ".guilib-chip", ".selected", ".guilib-chip-check"],
+""", css=[".weaveui-chips", ".weaveui-chip", ".selected", ".weaveui-chip-check"],
         img=("pickers.png", "radioGroup, segmented, chips, multiSelect, select, rangeSlider and numberInput")),
     h2("Colors"),
     api("colorPicker", "function", "An inline color picker: saturation/value area, hue slider, optional alpha slider, hex input and preview. Colors are ARGB `Int`s.",
@@ -839,7 +839,7 @@ chips(values = fishing, onChange = { fishing = it }) {
                 ("onChange", "((Int) -> Unit)?", "null", "New color."),
                 ("alpha", "Boolean", "false", "Show the alpha slider and an 8-digit hex value.")] + common("className", "key"),
         example="colorPicker(value = accent, onChange = { accent = it })",
-        css=[".guilib-color-picker", ".guilib-cp-sv", ".guilib-cp-hue", ".guilib-cp-alpha", ".guilib-cp-handle", ".guilib-cp-thumb", ".guilib-cp-preview", ".guilib-cp-hex"],
+        css=[".weaveui-color-picker", ".weaveui-cp-sv", ".weaveui-cp-hue", ".weaveui-cp-alpha", ".weaveui-cp-handle", ".weaveui-cp-thumb", ".weaveui-cp-preview", ".weaveui-cp-hex"],
         img=("colors.png", "colorPicker and colorInput")),
     api("colorInput", "function", "A swatch button showing the color and its hex code that opens a `colorPicker` in a popover.",
         params=[("value", "Int", None, "ARGB color."),
@@ -847,7 +847,7 @@ chips(values = fishing, onChange = { fishing = it }) {
                 ("alpha", "Boolean", "false", ""),
                 ("disabled", "Boolean", "false", "")] + common("className", "key"),
         example="colorInput(value = glow, onChange = { glow = it }, alpha = true)",
-        css=[".guilib-color-input", ".guilib-color-swatch", ".guilib-color-hex", ".guilib-color-popover"]),
+        css=[".weaveui-color-input", ".weaveui-color-swatch", ".weaveui-color-hex", ".weaveui-color-popover"]),
     h2("SelectBuilder"),
     raw(p("`select`, `multiSelect`, `radioGroup`, `segmented` and `chips` share the same option builder:"),
         code("""
@@ -886,7 +886,7 @@ tabs(value = category, onChange = { category = it }) {
     tab("kuudra", "Kuudra") { KuudraParties() }
     tab("other", "Other", disabled = true)
 }
-""", css=[".guilib-tabs", ".underline", ".pills", ".guilib-tab-list", ".guilib-tab", ".active", ".guilib-tab-indicator", ".guilib-tab-panel"]),
+""", css=[".weaveui-tabs", ".underline", ".pills", ".weaveui-tab-list", ".weaveui-tab", ".active", ".weaveui-tab-indicator", ".weaveui-tab-panel"]),
     h2("Expandable sections"),
     api("details", "function", ["An accordion item like HTML `<details>`: a clickable summary row with a chevron and a body whose height animates (also when its content changes).",
                                 "Uncontrolled by default. Pass `open` + `onToggle` to control it, e.g. to keep only one item open."],
@@ -911,19 +911,19 @@ for (party in parties) {
         key = party.id,
     ) { PartyDetails(party) }
 }
-""", css=[".guilib-details", ".open", ".guilib-details-summary", ".guilib-details-chevron", ".guilib-details-title", ".guilib-details-content"]),
+""", css=[".weaveui-details", ".open", ".weaveui-details-summary", ".weaveui-details-chevron", ".weaveui-details-title", ".weaveui-details-content"]),
     api("collapse", "function", "The building block of `details`: animates its height between 0 and the height of its content. While open, the height follows the content. Closed content is unmounted after the animation unless `keepMounted`.",
         params=[("open", "Boolean", None, ""),
                 ("durationMs", "Long", "200", ""),
                 ("keepMounted", "Boolean", "false", "Keep the children (and their state) while closed."),
                 ("children", "NodeBuilder.() -> Unit", None, "")] + common("className", "key"),
         example='button(onClick = { more = !more }) { +"More" }\ncollapse(open = more) { MoreOptions() }',
-        css=[".guilib-collapse", ".open", ".guilib-collapse-inner"]),
+        css=[".weaveui-collapse", ".open", ".weaveui-collapse-inner"]),
     h2("Menus"),
     api("contextMenu", "function", "A right-click menu for its children: opens at the mouse and is kept inside the screen (it flips up/left near the edges). The entries are built when the menu opens, so they always reflect the current state.",
         params=[("menu", "MenuBuilder.() -> Unit", None, "`item(label, disabled, danger, shortcut) { onClick }`, `header(text)`, `separator()`."),
                 ("disabled", "Boolean", "false", "Don't open the menu."),
-                ("children", "NodeBuilder.() -> Unit", None, "Wrapped in a `div.guilib-context-anchor` (block).")] + common("className", "key"),
+                ("children", "NodeBuilder.() -> Unit", None, "Wrapped in a `div.weaveui-context-anchor` (block).")] + common("className", "key"),
         keys="ArrowUp/Down highlight, Enter/Space choose, Escape, Tab, a click outside, the wheel or a screen resize close",
         example="""
 contextMenu(menu = {
@@ -935,8 +935,8 @@ contextMenu(menu = {
 }) {
     PlayerRow(player)
 }
-""", css=[".guilib-context-anchor", ".guilib-menu", ".guilib-menu-item", ".highlighted", ".danger", ".disabled",
-          ".guilib-menu-label", ".guilib-menu-shortcut", ".guilib-menu-header", ".guilib-menu-separator"],
+""", css=[".weaveui-context-anchor", ".weaveui-menu", ".weaveui-menu-item", ".highlighted", ".danger", ".disabled",
+          ".weaveui-menu-label", ".weaveui-menu-shortcut", ".weaveui-menu-header", ".weaveui-menu-separator"],
         img=("context-menu.png", "Context menu with header, highlighted item, separator and a danger item")),
     h2("Notifications"),
     api("useToast", "hook", ["Short messages that disappear on their own (\"Party created\", \"Server not reachable\"), stacked in the bottom right corner above everything else. A click dismisses a toast; at most 5 are shown.",
@@ -966,8 +966,8 @@ button(onClick = {
         onError = { toast.error("Server not reachable", title = "Party finder") },
     )
 }) { +"Create party" }
-""", css=[".guilib-toasts", ".guilib-toast", ".info", ".success", ".warning", ".error", ".leaving", ".guilib-toast-accent",
-          ".guilib-toast-title", ".guilib-toast-message", ".guilib-toast-action", ".guilib-toast-close"],
+""", css=[".weaveui-toasts", ".weaveui-toast", ".info", ".success", ".warning", ".error", ".leaving", ".weaveui-toast-accent",
+          ".weaveui-toast-title", ".weaveui-toast-message", ".weaveui-toast-action", ".weaveui-toast-close"],
         extra=f'<figure class="shot"><a href="img/toasts.png" target="_blank" rel="noopener" style="max-width: 340px">'
               f'<img src="img/toasts.png" alt="Toasts" loading="lazy" style="aspect-ratio: 680 / 380"></a>'
               f'<figcaption>success, warning (with title) and error toasts</figcaption></figure>'),
@@ -980,7 +980,7 @@ button(onClick = {
         example="""
 tooltip("Refresh the list") { button(onClick = { refresh() }) { +"⟳" } }
 tooltip(content = { b { +"Hyperion" }; br(); +"§6Legendary" }, placement = "right") { item(stack) }
-""", css=[".guilib-tooltip-anchor", ".guilib-tooltip"]),
+""", css=[".weaveui-tooltip-anchor", ".weaveui-tooltip"]),
     h2("Dialogs & animation"),
     api("modal", "function", "A dialog in a portal with a dimmed backdrop. Escape and (by default) a click on the backdrop call `onClose`.",
         params=[("open", "Boolean", None, ""),
@@ -995,7 +995,7 @@ modal(open = dialog, onClose = { dialog = false }) {
         button(className = "primary", onClick = { leave(); dialog = false }) { +"Leave" }
     }
 }
-""", css=[".guilib-modal-backdrop", ".guilib-modal"], img=("modal.png", "A modal dialog")),
+""", css=[".weaveui-modal-backdrop", ".weaveui-modal"], img=("modal.png", "A modal dialog")),
     api("presence", "function", "Keeps children mounted while they animate out (like Framer Motion's `AnimatePresence`). When `visible` turns false the children render once more with `leaving = true` and are removed after `exitMs`. Becoming visible again cancels the exit.",
         sig="fun NodeBuilder.presence(visible: Boolean, exitMs: Long, key: Any? = null, children: NodeBuilder.(leaving: Boolean) -> Unit)",
         example="""
@@ -1030,7 +1030,7 @@ presenceList(parties, key = { it.id }, exitMs = 200) { party, leaving ->
 """, "css")),
     h2("Lists"),
     api("sortableList", "function", ["A drag-to-reorder list. Items move with `transform` while dragging; dropping calls `onReorder` with the reordered list.",
-                                     "A drag starts after 3 px, so clicks inside items keep working, and the release after a drag clicks nothing. With `handle = true` only elements with the class `guilib-drag-handle` start a drag (use it when items contain inputs).",
+                                     "A drag starts after 3 px, so clicks inside items keep working, and the release after a drag clicks nothing. With `handle = true` only elements with the class `weaveui-drag-handle` start a drag (use it when items contain inputs).",
                                      "Dragging near the edge of a scroll container scrolls it. Items are focusable; Alt + arrow keys move the focused item.",
                                      "Lists with the same `group` exchange items (kanban boards): outside its list the item follows the mouse as a ghost (in a portal; it repeats `className`/`itemClassName`, so style it through those), the list under the mouse opens a gap, and the drop calls the source's `onReorder` without the item and the target's with it. An item can also be dropped anywhere in the element around a list that holds no other list of the group (its kanban column, even below a short or empty list); lists placed directly next to each other without a wrapper need a `min-height` when empty.",
                                      "With `exitMs` > 0 removed items stay at their old position for that long with the item class `.leaving` (not clickable, no drag starts meanwhile), so CSS can animate them out. Items dragged into another list of the group move without an exit."],
@@ -1038,7 +1038,7 @@ presenceList(parties, key = { it.id }, exitMs = 200) { party, leaving ->
                 ("key", "(T) -> Any?", None, "Stable key per item."),
                 ("onReorder", "((List<T>) -> Unit)?", None, "The reordered list; store it in state."),
                 ("horizontal", "Boolean", "false", "Sort along x (e.g. in a horizontal scroll row)."),
-                ("handle", "Boolean", "false", "Only `.guilib-drag-handle` starts a drag."),
+                ("handle", "Boolean", "false", "Only `.weaveui-drag-handle` starts a drag."),
                 ("className", "String?", "null", ""), ("itemClassName", "String?", "null", ""),
                 ("listKey", "Any?", "null", "Key of the list itself."),
                 ("group", "String?", "null", "Lists with the same group exchange items."),
@@ -1048,14 +1048,14 @@ presenceList(parties, key = { it.id }, exitMs = 200) { party, leaving ->
         example="""
 var tasks by useState(listOf("Kill Diana", "Dig burrows", "Sell loot"))
 sortableList(tasks, key = { it }, onReorder = { tasks = it }) { task, dragging ->
-    span(className = "grip guilib-drag-handle") { +"⠿" }
+    span(className = "grip weaveui-drag-handle") { +"⠿" }
     span { +task }
 }
 
 // Kanban: items move between lists of the same group
 sortableList(todo, key = { it }, onReorder = { todo = it }, group = "board", className = "column") { task, _ -> span { +task } }
 sortableList(done, key = { it }, onReorder = { done = it }, group = "board", className = "column") { task, _ -> span { +task } }
-""", css=[".guilib-sortable", ".horizontal", ".handle", ".sorting", ".receiving", ".guilib-sortable-item", ".dragging", ".away", ".guilib-sortable-ghost", ".guilib-drag-handle"],
+""", css=[".weaveui-sortable", ".horizontal", ".handle", ".sorting", ".receiving", ".weaveui-sortable-item", ".dragging", ".away", ".weaveui-sortable-ghost", ".weaveui-drag-handle"],
         img=("sortable.png", "Vertical lists, a list with handles, a horizontal tab strip and a kanban board mid-drag")),
 ])
 
@@ -1125,22 +1125,22 @@ useDocumentEvent("keydown") { e ->
 # =====================================================================================================================
 
 css = Page("css", "CSS", "Reference", (
-    "GuiLib implements the parts of CSS that UIs need, with the real cascade. This page lists every supported selector, "
+    "WeaveUI implements the parts of CSS that UIs need, with the real cascade. This page lists every supported selector, "
     "value and property."), [
     h2("Where styles come from"),
-    raw(ul("`.css` files from resources: `GuiLib.open(App, stylesheets = listOf(\"mymod:ui/app.css\"))`.",
+    raw(ul("`.css` files from resources: `WeaveUI.open(App, stylesheets = listOf(\"mymod:ui/app.css\"))`.",
            "Inline `style` strings: `div(style = \"width: 20px; color: red\")`.",
-           "The built-in user-agent stylesheet `assets/guilib/css/ua.css` (lowest priority) that styles tags and controls.",
+           "The built-in user-agent stylesheet `assets/weaveui/css/ua.css` (lowest priority) that styles tags and controls.",
            "Cascade, specificity, `!important`, inheritance and `inherit` / `initial` / `unset` work like the web.",
            "Invalid or unsupported CSS is **skipped with a warning** (`file:line:col`, \"did you mean …\"), never a crash.")),
     h2("Selectors"),
     raw(table(["Kind", "Supported"], [
         ["Simple", "`*` `tag` `.class` `#id` `[attr]` `[attr=v]` `[attr^=v]` `[attr$=v]` `[attr*=v]`, compounds like `button.primary:hover`"],
         ["Combinators", "descendant `a b`, child `a > b`, `a + b`, `a ~ b`, lists `a, b`"],
-        ["State", "`:hover` `:active` `:focus` `:focus-visible` `:focus-within` `:disabled` `:enabled` `:checked`, `:scrolling` (GuiLib-only: while the scroll position changes and 150 ms after)"],
+        ["State", "`:hover` `:active` `:focus` `:focus-visible` `:focus-within` `:disabled` `:enabled` `:checked`, `:scrolling` (WeaveUI-only: while the scroll position changes and 150 ms after)"],
         ["Structural", "`:first-child` `:last-child` `:only-child` `:root` `:not(…)` `:nth-child()` `:nth-last-child()` `:nth-of-type()` `:nth-last-of-type()` (`odd`, `even`, `3`, `2n+1`, `-n+3`); `:nth-child(even of .x)` / `:nth-last-child(… of S)` count only siblings matching S"],
         ["Pseudo-elements", "`::before` `::after` (also `:before`/`:after`) at the end of a selector, e.g. `.crumb + .crumb::before`, `.btn:hover::after`; `::placeholder` of inputs and textareas"],
-        ["At-rules", "`@keyframes`; `@media` (nestable): comma lists, `not`/`only`, `screen`/`all`/`print`, `and`/`or`; features `width` `height` `aspect-ratio` `orientation` in GUI px, `resolution` = Minecraft's GUI scale (`min-resolution: 3dppx` or `3x`), `hover` (hover), `pointer` (fine), `prefers-reduced-motion` (no-preference), `prefers-color-scheme` (dark); `min-`/`max-` prefixes and range syntax `(400px <= width < 640px)`. Styles update when the window size or GUI scale changes. `@supports` (nestable with `@media`): `(property: value)` is true when GuiLib knows the property and can parse the value (custom properties and `var()` values count), `selector(…)` when it can parse the selector, plus `not` / `and` / `or` and parentheses; decided once when the sheet loads. Use it for fallbacks: `@supports not (display: contents) { … }`. `@font-face` (see [Fonts](elements.html#fonts))."],
+        ["At-rules", "`@keyframes`; `@media` (nestable): comma lists, `not`/`only`, `screen`/`all`/`print`, `and`/`or`; features `width` `height` `aspect-ratio` `orientation` in GUI px, `resolution` = Minecraft's GUI scale (`min-resolution: 3dppx` or `3x`), `hover` (hover), `pointer` (fine), `prefers-reduced-motion` (no-preference), `prefers-color-scheme` (dark); `min-`/`max-` prefixes and range syntax `(400px <= width < 640px)`. Styles update when the window size or GUI scale changes. `@supports` (nestable with `@media`): `(property: value)` is true when WeaveUI knows the property and can parse the value (custom properties and `var()` values count), `selector(…)` when it can parse the selector, plus `not` / `and` / `or` and parentheses; decided once when the sheet loads. Use it for fallbacks: `@supports not (display: contents) { … }`. `@font-face` (see [Fonts](elements.html#fonts))."],
     ]), note("Not supported: other pseudo-elements (`::selection`, `::marker`, …), `@import`, `@container`.", "warn")),
     h2("::before and ::after"),
     raw(p("Generated boxes before and after an element's children, like the web. A rule needs `content` to create one: strings, `attr(name)` (an attribute of the element, e.g. `attr(title)`), or `\"\"` for purely decorative boxes. `content: none` (or `normal`) removes it."),
@@ -1157,7 +1157,7 @@ css = Page("css", "CSS", "Reference", (
 .tip::after { content: attr(title) }
 """, "css")),
     h2("::placeholder"),
-    raw(p("Styles the placeholder text of `input`, `textarea` and `numberInput` while the field is empty. Text properties (`color`, `font-style`, `font-weight`, `letter-spacing` …) and `opacity` apply; the host's state works too (`:focus::placeholder`). It beats GuiLib's built-in `.guilib-placeholder` rule, which still works."),
+    raw(p("Styles the placeholder text of `input`, `textarea` and `numberInput` while the field is empty. Text properties (`color`, `font-style`, `font-weight`, `letter-spacing` …) and `opacity` apply; the host's state works too (`:focus::placeholder`). It beats WeaveUI's built-in `.weaveui-placeholder` rule, which still works."),
         code("""
 .search::placeholder { color: #e0b04a; font-style: italic }
 .search:focus::placeholder { color: #e0b04a66 }
@@ -1174,13 +1174,13 @@ css = Page("css", "CSS", "Reference", (
     raw(table(["Group", "Properties"], [
         ["Box", "`width` `height` `min-width` `min-height` `max-width` `max-height` `box-sizing` `margin(-*)` `padding(-*)`"],
         ["Aspect ratio", "`aspect-ratio` (`16 / 9`, `1.5`, `auto`, `auto 16/9`): a box with only a width (or only a height) gets the other side from the ratio, measured on the border box (content box with `box-sizing: content-box`). Like the web, it still grows to fit its content unless `overflow` clips. Images keep their own ratio."],
-        ["Outline", "`outline` `outline-width` `outline-style` `outline-color` `outline-offset` (`auto` = solid): drawn outside the border box (inside with a negative offset), on top of the content, following `border-radius`. Takes no space and isn't clickable – good for focus rings: `button:focus-visible { outline: 1px solid var(--guilib-accent); outline-offset: 2px }`."],
+        ["Outline", "`outline` `outline-width` `outline-style` `outline-color` `outline-offset` (`auto` = solid): drawn outside the border box (inside with a negative offset), on top of the content, following `border-radius`. Takes no space and isn't clickable – good for focus rings: `button:focus-visible { outline: 1px solid var(--weaveui-accent); outline-offset: 2px }`."],
         ["Border", "`border` `border-(top|right|bottom|left)` `border-width` `border-style` `border-color` `border-*-width/-style/-color` `border-radius` `border-*-radius`; styles `none` `hidden` `solid` `dashed` `dotted` (dashes are 3× the border width with the gaps stretched to fit and a dash in each square corner, like Chrome; dots are round from 2px; a uniform dashed border draws its rounded corners as solid arcs, a dotted one puts dots along them; the background shows through the gaps)"],
         ["Display", "`display`: `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `table` `inline-table` `table-row-group` `table-header-group` `table-footer-group` `table-row` `table-cell` `table-caption` `table-column` `table-column-group` `none`"],
         ["Tables", "`border-collapse` (`separate` `collapse`: no spacing, the table's padding is ignored, shared borders are drawn once and the wider one wins), `border-spacing` (one or two lengths), `table-layout` (`auto`; `fixed` with a table `width` takes widths from `col` and the first row only), `caption-side` (`top` `bottom`), `vertical-align` on cells (`top` `middle` `bottom` `baseline`). See [Tables](elements.html#tables)."],
         ["Inline", "`vertical-align` (`baseline sub super text-top text-bottom middle top bottom`, a length, or a % of the line height) for `inline-block` / `inline-flex` / `img` / `item` boxes, and on `display: inline` elements (`span`, `sub`, `sup`, …) to raise or lower their text (shifts add up when nested; the line grows to fit)"],
         ["Position", "`position`: `static` `relative` `absolute` `fixed`; `top` `right` `bottom` `left` `inset` `z-index`"],
-        ["Overflow", "`overflow` `overflow-x` `overflow-y` (`visible` `hidden` `auto` `scroll`), `scrollbar-width` (`auto` `thin` `none`), `scrollbar-color: <thumb> <track>` (animatable); class `guilib-autohide` = scrollbar that fades out when idle, colors via `--guilib-scrollbar-thumb` / `--guilib-scrollbar-track`"],
+        ["Overflow", "`overflow` `overflow-x` `overflow-y` (`visible` `hidden` `auto` `scroll`), `scrollbar-width` (`auto` `thin` `none`), `scrollbar-color: <thumb> <track>` (animatable); class `weaveui-autohide` = scrollbar that fades out when idle, colors via `--weaveui-scrollbar-thumb` / `--weaveui-scrollbar-track`"],
         ["Flexbox", "`flex` `flex-direction` `flex-wrap` `flex-flow` `flex-grow` `flex-shrink` `flex-basis` `justify-content` `align-items` `align-self` `align-content` (lines of a wrapping container with a fixed height; `normal` stretches them) `place-items` `place-content` `gap` `row-gap` `column-gap` `order`, auto margins"],
         ["Grid", "`grid-template-columns` / `-rows` (`px % fr auto min-content max-content minmax() repeat(n | auto-fill | auto-fit, …)`), `grid-template-areas` `grid-area` `grid-row` `grid-column` `grid-*-start/-end` (lines, negative lines, `span n`, area names), `grid-auto-rows` `grid-auto-columns` `grid-auto-flow` (`row` `column` `dense`), `justify-items` `justify-self` `place-self`; `justify-content` / `align-content` distribute the columns / rows"],
     ]), shot("grid.png", "CSS grid: fr tracks, spans, template areas, auto-fill and auto-fit"),
@@ -1190,13 +1190,13 @@ css = Page("css", "CSS", "Reference", (
         ["Text", "`color` `font-family` `font-size` `font-weight` `font-style` `line-height` `text-align` `white-space` `text-overflow` `text-decoration` `text-shadow` (`none` or a comma list of `<x> <y> [<blur>] [<color>]`, first on top, no blur; with the Minecraft font one shadow is Minecraft's own text shadow, several are drawn as copies, e.g. an outline: `1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000`; several since 0.12.10) `letter-spacing` (`normal` or a length, also negative; added after every character)"],
         ["Text wrapping", "`text-transform` (`uppercase` `lowercase` `capitalize`; inputs show what was typed), `word-break` (`break-all` breaks between any characters, `break-word`, `keep-all` = normal), `overflow-wrap` / `word-wrap` (`break-word`: a word too long for its line is broken; `anywhere`: also lets the box shrink below it), `line-clamp` / `-webkit-line-clamp: N` (the first N lines, the last one ends with \"…\"; use with `overflow: hidden`, the `display: -webkit-box; -webkit-box-orient: vertical` recipe works as well)."],
         ["Background", "`background` `background-color` `background-image` `background-size` `background-position` `background-repeat` `background-origin` `background-clip`: comma list of layers (first on top): `url(\"modid:path.png\")`, `linear-gradient(…)` (angles, `to right`, stops with positions, hard stops), `radial-gradient(…)` (`circle`/`ellipse`, size keywords, `at <position>`), `conic-gradient(…)` (`from <angle>`, `at <position>`, stops in angles or %; `from` is animatable) and the `repeating-linear/radial/conic-gradient(…)` forms. Gradients respect `border-radius`."],
-        ["Background layout", "Per layer (comma lists, cycled): `background-size` (`auto` `cover` `contain`, one or two lengths/%; `auto` keeps the ratio), `background-position` (`center`, `right top`, `25% 75%`, `right 10px bottom 5px`), `background-repeat` (`repeat` `no-repeat` `repeat-x` `repeat-y` `space` `round`, or two values), `background-origin` (`padding-box` default, `border-box`, `content-box`), `background-clip` (`border-box` default, `padding-box`, `content-box`; the color follows the bottom layer). Shorthand: `background: #111 url(\"mymod:bg.png\") center / cover no-repeat`. **GuiLib default:** a layer without size, position and repeat is stretched over the box (browsers draw it at natural size and tile it); set any of them for web behavior. See [Differences](differences.html)."],
+        ["Background layout", "Per layer (comma lists, cycled): `background-size` (`auto` `cover` `contain`, one or two lengths/%; `auto` keeps the ratio), `background-position` (`center`, `right top`, `25% 75%`, `right 10px bottom 5px`), `background-repeat` (`repeat` `no-repeat` `repeat-x` `repeat-y` `space` `round`, or two values), `background-origin` (`padding-box` default, `border-box`, `content-box`), `background-clip` (`border-box` default, `padding-box`, `content-box`; the color follows the bottom layer). Shorthand: `background: #111 url(\"mymod:bg.png\") center / cover no-repeat`. **WeaveUI default:** a layer without size, position and repeat is stretched over the box (browsers draw it at natural size and tile it); set any of them for web behavior. See [Differences](differences.html)."],
         ["Shadow", "`box-shadow`: `none` or a comma list of `[inset] <x> <y> [<blur> [<spread>]] [<color>]` (first on top, color defaults to `currentColor`). Real Gaussian blur that follows `border-radius`; outer shadows are never drawn under the box, so translucent backgrounds stay clean. Animatable."],
         ["Filter", "`filter`: `brightness()` `contrast()` `grayscale()` `sepia()` `saturate()` `hue-rotate()` `invert()` `opacity()` `blur()` `drop-shadow(<x> <y> [<blur>] [<color>])`, applied to the element and everything inside it (positioned descendants too). Color functions are exact for boxes, text, gradients and images. `blur()` works on boxes, borders, shadows and images; text and gradients stay sharp. `drop-shadow()` follows rounded boxes, image alpha and text (unblurred for text). Items, entities, player heads and animated GIFs aren't filtered. Animatable, e.g. `.card { filter: grayscale(1); transition: filter 300ms } .card:hover { filter: none }`."],
         ["Visual", "`opacity` `visibility` `object-fit`"],
-        ["Interaction", "`cursor` (`auto` `default` `pointer` `text` `not-allowed` `crosshair` `move` `ns-resize` `ew-resize` `row-resize` `col-resize` `grab` `grabbing` `none`; `none` hides the system cursor (draw your own at the mouse with `onMouseMove`); a drag cursor stays while the left button is held), `pointer-events`, `user-select` (parsed only), `caret-color` (`auto` = text color, or a color; inherited, animatable) for inputs and textareas, `accent-color` (`auto` or a color; inherited) for the checked/filled parts of checkboxes, radios, switches, sliders, segmented/tab indicators and selected chips – not focus borders or menus (use `--guilib-accent` for a whole theme)"],
+        ["Interaction", "`cursor` (`auto` `default` `pointer` `text` `not-allowed` `crosshair` `move` `ns-resize` `ew-resize` `row-resize` `col-resize` `grab` `grabbing` `none`; `none` hides the system cursor (draw your own at the mouse with `onMouseMove`); a drag cursor stays while the left button is held), `pointer-events`, `user-select` (parsed only), `caret-color` (`auto` = text color, or a color; inherited, animatable) for inputs and textareas, `accent-color` (`auto` or a color; inherited) for the checked/filled parts of checkboxes, radios, switches, sliders, segmented/tab indicators and selected chips – not focus borders or menus (use `--weaveui-accent` for a whole theme)"],
         ["Generated content", "`content` (strings, `attr(name)`, `none` / `normal`), only on `::before` / `::after`"],
-    ]), shot("boxes.png", "Rounded corners, borders (solid, dashed, dotted), gradients, shadows and opacity, drawn by GuiLib's own anti-aliased shader"),
+    ]), shot("boxes.png", "Rounded corners, borders (solid, dashed, dotted), gradients, shadows and opacity, drawn by WeaveUI's own anti-aliased shader"),
         shot("filter.png", "filter on images and cards: color functions, blur() and drop-shadow()")),
     h2("Animation"),
     raw(p("`transition` (+ `-property` `-duration` `-timing-function` `-delay`) and `animation` (+ `-name` `-duration` "
@@ -1223,64 +1223,64 @@ css = Page("css", "CSS", "Reference", (
            "Translate/scale stay pixel-exact, and scaled text is re-rendered at its new size, so it stays sharp. Rotated or skewed content is drawn through a matrix.",
            "Transforms interpolate when both lists have the same functions in the same order (`none` matches anything).")),
     h2("Theming built-in controls", "theming"),
-    raw(p("Every built-in control is made of plain elements with `guilib-*` classes and is styled by `ua.css`, which has the "
-          "lowest priority. **Every color in `ua.css` comes from a `--guilib-*` variable**, so a theme only overrides variables "
+    raw(p("Every built-in control is made of plain elements with `weaveui-*` classes and is styled by `ua.css`, which has the "
+          "lowest priority. **Every color in `ua.css` comes from a `--weaveui-*` variable**, so a theme only overrides variables "
           "on `:root` and never has to repeat the control rules:"),
         code("""
 /* A light theme for every built-in control */
 :root {
-    --guilib-text: #1f2328;
-    --guilib-text-muted: #59636e;
-    --guilib-accent: #0969da;
-    --guilib-surface: #f6f8fa;      /* select menu, modal, color picker */
-    --guilib-surface-2: #ffffff;    /* inputs, select, chips */
-    --guilib-surface-3: #ffffff;    /* tooltips, toasts, menus */
-    --guilib-border: #d1d9e0;
-    --guilib-button: #f0f2f4;
-    --guilib-button-hover: #e4e8eb;
+    --weaveui-text: #1f2328;
+    --weaveui-text-muted: #59636e;
+    --weaveui-accent: #0969da;
+    --weaveui-surface: #f6f8fa;      /* select menu, modal, color picker */
+    --weaveui-surface-2: #ffffff;    /* inputs, select, chips */
+    --weaveui-surface-3: #ffffff;    /* tooltips, toasts, menus */
+    --weaveui-border: #d1d9e0;
+    --weaveui-button: #f0f2f4;
+    --weaveui-button-hover: #e4e8eb;
 }
 
 /* Only the checked / filled parts of the controls in one panel (like browsers) */
 .loot-filters { accent-color: #e0b04a; }
 
 /* Or restyle a single control */
-.guilib-switch.checked .guilib-switch-track { background-color: #3ba55d; border-color: #3ba55d; }
-.guilib-slider { width: 160px; }
+.weaveui-switch.checked .weaveui-switch-track { background-color: #3ba55d; border-color: #3ba55d; }
+.weaveui-slider { width: 160px; }
 """, "css"), shot("theming.png", "The same controls with the default, a light and an emerald set of variables (Showcase → Colors)"),
         table(["Variable", "Default", "Used for"], [
-            ["`--guilib-text`", "`#f2f3f5`", "default text, buttons, inputs"],
-            ["`--guilib-text-strong`", "`#ffffff`", "selected tabs, segments, chips"],
-            ["`--guilib-text-secondary`", "`#dbdee1`", "toast messages"],
-            ["`--guilib-text-muted`", "`#b5bac1`", "inactive tabs / segments / chips, slider value, select arrow"],
-            ["`--guilib-text-subtle`", "`#80848e`", "placeholders, menu shortcuts and headers, empty hints"],
-            ["`--guilib-link`", "`#6cb6ff`", "`a`"],
-            ["`--guilib-accent`", "`#5b8def`", "sliders, switches, tabs, focus borders, selected states"],
-            ["`--guilib-accent-soft`", "`rgba(91, 141, 239, 0.25)`", "selected chip background"],
-            ["`--guilib-on-accent`", "`#ffffff`", "text and check marks on an accent background"],
-            ["`--guilib-on-accent-muted`", "`#e3e5e8`", "menu shortcut of the highlighted item"],
-            ["`--guilib-selection`", "`rgba(91, 141, 239, 0.45)`", "text selection in inputs"],
-            ["`--guilib-surface`", "`#2b2d31`", "select menu, modal, color picker, number input buttons"],
-            ["`--guilib-surface-2`", "`#1e1f22`", "inputs, select, radio, segmented, chips"],
-            ["`--guilib-surface-3`", "`#111214`", "tooltips, toasts, menus"],
-            ["`--guilib-highlight`", "`#3f4248`", "highlighted select option"],
-            ["`--guilib-tint` / `--guilib-tint-strong`", "`rgba(255, 255, 255, 0.06)` / `0.08`", "hover and focus tint on tabs, segments, details"],
-            ["`--guilib-shade`", "`rgba(0, 0, 0, 0.15)`", "details background"],
-            ["`--guilib-backdrop`", "`rgba(0, 0, 0, 0.55)`", "modal backdrop"],
-            ["`--guilib-border`", "`#4e5058`", "inputs, select, menus, modal, chips, radio"],
-            ["`--guilib-border-hover`", "`#6d6f78`", "hovered input, select, number input"],
-            ["`--guilib-border-strong`", "`#80848e`", "hovered switch, radio, chip"],
-            ["`--guilib-border-subtle`", "`#3f4147`", "tooltips, toasts, menus, tab underline, details, separators"],
-            ["`--guilib-divider`", "`rgba(255, 255, 255, 0.15)`", "`hr`"],
-            ["`--guilib-focus`", "`#ffffff`", "focus border of switch, radio, chip, slider"],
-            ["`--guilib-button` / `-hover` / `-active` / `-border`", "`#3c3f45` / `#4a4e55` / `#2f3236` / `#55595f`", "`button`"],
-            ["`--guilib-track` / `--guilib-track-border`", "`#4e5058` / `#5d6068`", "switch and slider track"],
-            ["`--guilib-thumb`", "`#ffffff`", "switch / slider thumb, checked radio dot"],
-            ["`--guilib-success` / `--guilib-warning` / `--guilib-danger`", "`#3ba55d` / `#faa61a` / `#ed4245`", "toast kinds, danger menu item (highlighted)"],
-            ["`--guilib-danger-text`", "`#f47b7d`", "danger menu item"],
-            ["`--guilib-scrollbar-thumb` / `-track`", "`#ffffff80` / `#00000020`", "scrollbars (also `.guilib-autohide`)"],
-            ["`--guilib-picker-handle` / `--guilib-swatch-border`", "`#ffffff` / `#ffffff55`", "color picker handles, color input swatch"],
+            ["`--weaveui-text`", "`#f2f3f5`", "default text, buttons, inputs"],
+            ["`--weaveui-text-strong`", "`#ffffff`", "selected tabs, segments, chips"],
+            ["`--weaveui-text-secondary`", "`#dbdee1`", "toast messages"],
+            ["`--weaveui-text-muted`", "`#b5bac1`", "inactive tabs / segments / chips, slider value, select arrow"],
+            ["`--weaveui-text-subtle`", "`#80848e`", "placeholders, menu shortcuts and headers, empty hints"],
+            ["`--weaveui-link`", "`#6cb6ff`", "`a`"],
+            ["`--weaveui-accent`", "`#5b8def`", "sliders, switches, tabs, focus borders, selected states"],
+            ["`--weaveui-accent-soft`", "`rgba(91, 141, 239, 0.25)`", "selected chip background"],
+            ["`--weaveui-on-accent`", "`#ffffff`", "text and check marks on an accent background"],
+            ["`--weaveui-on-accent-muted`", "`#e3e5e8`", "menu shortcut of the highlighted item"],
+            ["`--weaveui-selection`", "`rgba(91, 141, 239, 0.45)`", "text selection in inputs"],
+            ["`--weaveui-surface`", "`#2b2d31`", "select menu, modal, color picker, number input buttons"],
+            ["`--weaveui-surface-2`", "`#1e1f22`", "inputs, select, radio, segmented, chips"],
+            ["`--weaveui-surface-3`", "`#111214`", "tooltips, toasts, menus"],
+            ["`--weaveui-highlight`", "`#3f4248`", "highlighted select option"],
+            ["`--weaveui-tint` / `--weaveui-tint-strong`", "`rgba(255, 255, 255, 0.06)` / `0.08`", "hover and focus tint on tabs, segments, details"],
+            ["`--weaveui-shade`", "`rgba(0, 0, 0, 0.15)`", "details background"],
+            ["`--weaveui-backdrop`", "`rgba(0, 0, 0, 0.55)`", "modal backdrop"],
+            ["`--weaveui-border`", "`#4e5058`", "inputs, select, menus, modal, chips, radio"],
+            ["`--weaveui-border-hover`", "`#6d6f78`", "hovered input, select, number input"],
+            ["`--weaveui-border-strong`", "`#80848e`", "hovered switch, radio, chip"],
+            ["`--weaveui-border-subtle`", "`#3f4147`", "tooltips, toasts, menus, tab underline, details, separators"],
+            ["`--weaveui-divider`", "`rgba(255, 255, 255, 0.15)`", "`hr`"],
+            ["`--weaveui-focus`", "`#ffffff`", "focus border of switch, radio, chip, slider"],
+            ["`--weaveui-button` / `-hover` / `-active` / `-border`", "`#3c3f45` / `#4a4e55` / `#2f3236` / `#55595f`", "`button`"],
+            ["`--weaveui-track` / `--weaveui-track-border`", "`#4e5058` / `#5d6068`", "switch and slider track"],
+            ["`--weaveui-thumb`", "`#ffffff`", "switch / slider thumb, checked radio dot"],
+            ["`--weaveui-success` / `--weaveui-warning` / `--weaveui-danger`", "`#3ba55d` / `#faa61a` / `#ed4245`", "toast kinds, danger menu item (highlighted)"],
+            ["`--weaveui-danger-text`", "`#f47b7d`", "danger menu item"],
+            ["`--weaveui-scrollbar-thumb` / `-track`", "`#ffffff80` / `#00000020`", "scrollbars (also `.weaveui-autohide`)"],
+            ["`--weaveui-picker-handle` / `--weaveui-swatch-border`", "`#ffffff` / `#ffffff55`", "color picker handles, color input swatch"],
         ]),
-        note("Variables can also be set on any element to restyle just that subtree. Set `color: var(--guilib-text)` there "
+        note("Variables can also be set on any element to restyle just that subtree. Set `color: var(--weaveui-text)` there "
              "too, because the inherited text color was already resolved on `body`. Menus, tooltips, select dropdowns, modals "
              "and toasts are rendered in an overlay under `body`, so they follow the variables on `:root` (or a "
              "[`useBodyClass`](components.html#usebodyclass) theme class), not the subtree they were opened from."),
@@ -1292,7 +1292,7 @@ css = Page("css", "CSS", "Reference", (
 # =====================================================================================================================
 
 differences = Page("differences", "Differences from the web", "Guide", (
-    "GuiLib follows the web wherever it can. These are the places where it doesn't. Read this once; it saves time."), [
+    "WeaveUI follows the web wherever it can. These are the places where it doesn't. Read this once; it saves time."), [
     h2("Units & defaults"),
     raw(ul("**`px` means GUI pixels** (scaled by Minecraft's GUI scale). The default `font-size` is **8px** and `1rem = 8px`, so a web value like `font-size: 14px` is large here; typical UI text is 7–10px.",
            "`body` **is the screen**: always exactly viewport-sized; there is no `html`; `:root` matches `body`.",
@@ -1341,13 +1341,13 @@ recipes = Page("recipes", "Recipes", "Guide", "Short answers to common UI tasks.
         ["Responsive tiles", "`display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 4px` (`auto-fit` collapses empty columns so a few tiles stretch)"],
         ["Sidebar + content", "`display: grid; grid-template-columns: 80px 1fr` (or `grid-template-areas`)"],
         ["Horizontal scroll row", "`display: flex; overflow-x: auto; overflow-y: hidden` with `flex-shrink: 0` on the children"],
-        ["Scrollbar that hides when idle", "`scroll(className = \"list guilib-autohide\")`; color: `.list { --guilib-scrollbar-thumb: #5b8def }`"],
+        ["Scrollbar that hides when idle", "`scroll(className = \"list weaveui-autohide\")`; color: `.list { --weaveui-scrollbar-thumb: #5b8def }`"],
         ["Zebra rows", "`.row:nth-child(even) { background-color: #2b2d31 }`; skipping hidden rows: `.row:nth-child(even of :not(.hidden))`"],
         ["Theme", "Define `--vars` on `:root` in one CSS file and use `var(--x)` everywhere"],
     ])),
     h2("Behaviour"),
     raw(table(["Task", "How"], [
-        ["Close button", "`button(onClick = { GuiLib.close() }) { +\"✕\" }`"],
+        ["Close button", "`button(onClick = { WeaveUI.close() }) { +\"✕\" }`"],
         ["Async data", "`val r = useAsync { slowCall() }` → show `r.loading` / `r.error` / `r.value`, `r.reload()` to refresh; `useFuture` / `usePromise` for futures and callback APIs"],
         ["Keyboard shortcut for the screen", "`useDocumentEvent(\"keydown\") { e -> if ((e as KeyboardEvent).key == \"r\") refresh() }`"],
         ["Feedback after an action", "`val toast = useToast()` → `toast.success(\"Saved\")`"],
@@ -1362,7 +1362,7 @@ recipes = Page("recipes", "Recipes", "Guide", "Short answers to common UI tasks.
         ["Staggered slide-in", "`.item { animation: slide-in 300ms ease-out backwards }` and `style = \"animation-delay: ${i * 50}ms\"`"],
         ["Slide out before removal", "`presence(visible = open, exitMs = 200) { leaving -> … }` + `.leaving { animation: slide-out 200ms forwards }`"],
         ["Animate removed list rows", "`presenceList(rows, key = { it.id }, exitMs = 200) { row, leaving -> … }` + `.leaving { animation: row-out 200ms forwards }`"],
-        ["Animate removed sortable rows", "`sortableList(…, exitMs = 200)` + `.my-list .guilib-sortable-item.leaving { animation: row-out 200ms forwards }`"],
+        ["Animate removed sortable rows", "`sortableList(…, exitMs = 200)` + `.my-list .weaveui-sortable-item.leaving { animation: row-out 200ms forwards }`"],
         ["Grow on hover", "`.card { transition: transform 150ms ease-out } .card:hover { transform: scale(1.05) }`"],
         ["Spinner", "`@keyframes spin { to { transform: rotate(360deg) } }` + `.spinner { animation: spin 1s linear infinite }`"],
         ["Animated height", "`collapse(open = expanded) { … }` (or `details`)"],
@@ -1410,39 +1410,56 @@ def release(ver, date, *items):
     return [h2(f"{ver} · {date}", "v" + ver.replace(".", "-")), raw(ul(*items))]
 
 
-changelog = Page("changelog", "Changelog", "Overview", "What changed in each GuiLib release, newest first.", [
+changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.13.0", "2026-12-13",
+             "**Breaking: GuiLib is now WeaveUI.** \"GuiLib\" was too generic a name. Other mods use names like `modname-guilib` for their own GUI code, so a mod id `guilib` in logs, crash reports and mod lists was easy to mistake for one of them, and it was hard to tell which mod a log line came from. WeaveUI is a name only this library uses.",
+             "Everything that carried the old name was renamed. Nothing else changed in this release: no API or behaviour changes besides the names. See the table below for what to change in your mod.",
+             "**License:** WeaveUI is source-available under the WeaveUI License instead of LGPL-3.0. You may use and bundle release builds in any mod, including closed-source ones. Forks are only for contributing back through pull requests, and modified builds may not be published. GuiLib 0.12.20 and older stay under LGPL-3.0.",
+             "The old artifacts `net.sbo:guilib-<mc>-fabric` stay on the Maven repository but get no more updates. The old docs address redirects here."),
+    raw(table(["Before (GuiLib)", "Now (WeaveUI)"], [
+        ["Mod id `guilib` (`depends` in `fabric.mod.json`)", "`weaveui`"],
+        ["Maven `net.sbo:guilib-<mc>-fabric`", "`net.sbo:weaveui-<mc>-fabric`"],
+        ["Package `net.sbo.guilib`", "`net.sbo.weaveui`"],
+        ["`GuiLib`, `GuiLibScreen`, `GuiLibHud`, `GuiLibMod`", "`WeaveUI`, `WeaveUIScreen`, `WeaveUIHud`, `WeaveUIMod`"],
+        ["CSS variables `--guilib-*`, classes `.guilib-*`", "`--weaveui-*`, `.weaveui-*`"],
+        ["Assets `assets/guilib/…`, `guilib.classtweaker`", "`assets/weaveui/…`, `weaveui.classtweaker`"],
+        ["Command `/guilib …`", "`/weaveui …`"],
+        ["Gradle properties `-Pguilib.*`", "`-Pweaveui.*`"],
+        ["Repository `SkyblockOverhaul/SBO-GuiLib`", "`SkyblockOverhaul/SBO-WeaveUI`"],
+    ])),
+    raw(note("Search and replace `guilib` with `weaveui` and `GuiLib` with `WeaveUI` (case-sensitive, in that order) in your sources, CSS, `fabric.mod.json` and build files. That covers every rename above.", "info", "Migrating")),
     *release("0.12.20", "2026-12-10",
-             "Animations in screens no longer skip their start after a slow frame. Animation time advances at most 34 ms per frame, so the slow first frame of a new screen slows an opening animation down instead of eating most of it. Before, a short `@keyframes` opening animation often only showed its end and the screen seemed to pop up. See [How GuiLib works](internals.html)."),
+             "Animations in screens no longer skip their start after a slow frame. Animation time advances at most 34 ms per frame, so the slow first frame of a new screen slows an opening animation down instead of eating most of it. Before, a short `@keyframes` opening animation often only showed its end and the screen seemed to pop up. See [How WeaveUI works](internals.html)."),
     *release("0.12.19", "2026-12-08",
              "**Fix:** clipping (`overflow: hidden`, scroll containers) no longer loses up to a pixel at the right and bottom edge when the screen has its own scale. The clip rect is now taken to GUI pixels and rounded outwards before Minecraft gets it, since Minecraft rounded its position and size down one by one. The clipping box's own background no longer shows there as a thin strip."),
     *release("0.12.18", "2026-12-06",
-             "Performance: HUDs and screens with Minecraft-font text cost about half as much per frame for their text. Text runs drawn one after another (same transform, size and clip) are added to Minecraft as one text element whose glyphs were prepared in an earlier frame, instead of one element per run that Minecraft prepared and placed in its GUI layers again every frame. Font lookups, font metrics and Minecraft-font widths are cached too. Measured with all SBO overlays: GuiLib's HUD drawing went from 0.22 s to 0.12 s per 2 minutes of play. Mods hooking `GuiRenderState.addText` (e.g. Gnetum) still see the text.",
+             "Performance: HUDs and screens with Minecraft-font text cost about half as much per frame for their text. Text runs drawn one after another (same transform, size and clip) are added to Minecraft as one text element whose glyphs were prepared in an earlier frame, instead of one element per run that Minecraft prepared and placed in its GUI layers again every frame. Font lookups, font metrics and Minecraft-font widths are cached too. Measured with all SBO overlays: WeaveUI's HUD drawing went from 0.22 s to 0.12 s per 2 minutes of play. Mods hooking `GuiRenderState.addText` (e.g. Gnetum) still see the text.",
              "**Fix:** fonts follow resource packs. When resources reload (changing packs, F3+T), widths, metrics, loaded TTFs and glyphs are dropped after Minecraft's fonts reload, and open screens and HUDs lay out again, so a pack that changes the Minecraft font or an `@font-face` font no longer leaves text at the old widths. `TextMeasurer.generation` tells a document that fonts measure differently now."),
     *release("0.12.17", "2026-12-02",
-             "**Fix:** HUD overlays no longer draw their boxes over their text when [Gnetum](https://github.com/decce6/Gnetum) is installed. Gnetum queues the Minecraft-font text, items and images of HUDs it does not cache and adds them again under its cached HUD image, while GuiLib's boxes went straight into that image. While Gnetum queues, GuiLib's boxes are queued with them, in the same order. Without Gnetum nothing changes."),
+             "**Fix:** HUD overlays no longer draw their boxes over their text when [Gnetum](https://github.com/decce6/Gnetum) is installed. Gnetum queues the Minecraft-font text, items and images of HUDs it does not cache and adds them again under its cached HUD image, while WeaveUI's boxes went straight into that image. While Gnetum queues, WeaveUI's boxes are queued with them, in the same order. Without Gnetum nothing changes."),
     *release("0.12.16", "2026-11-20",
              "Performance only, no API or behaviour changes: the font for a text style (family, weight, italic) is looked up once and cached, instead of filtering the font's faces again for every text drawn each frame, so HUDs with a lot of text cost less per frame."),
     *release("0.12.15", "2026-11-19",
              "**Fix:** the `playerHead` retries no longer keep Mojang's rate limit reached. Before, every head with a refused skin lookup retried on its own timer, so a list of dozens of heads could keep asking Mojang and get refused again, also for the player's own skin. Now the retries run one at a time for all heads, at most once a second, and a refused lookup pauses all of them (5 s, doubling up to 2 minutes, reset by the next successful lookup). Only heads that are drawn are retried. See [playerHead](api.html#playerHead)."),
     *release("0.12.14", "2026-11-19",
-             "Build only, no API or behaviour changes: GuiLib is built with the upstream preprocessor instead of DGT, without remapping, and the Minecraft versions compile in parallel, so building GuiLib (also as part of a mod that includes it from source) is much faster.",
+             "Build only, no API or behaviour changes: WeaveUI is built with the upstream preprocessor instead of DGT, without remapping, and the Minecraft versions compile in parallel, so building WeaveUI (also as part of a mod that includes it from source) is much faster.",
              "Compiled with Kotlin 2.4.21 instead of 2.3.0; the published POM now asks for `kotlin-stdlib` 2.4.21. At runtime Fabric Language Kotlin 1.14.1+ (Kotlin 2.4.20) is still enough."),
     *release("0.12.13", "2026-11-12",
-             "Build only, no API or behaviour changes: the dev `runClient` setup uses the current Fabric Loom run-config API, so configuring the GuiLib project no longer prints deprecation warnings."),
+             "Build only, no API or behaviour changes: the dev `runClient` setup uses the current Fabric Loom run-config API, so configuring the WeaveUI project no longer prints deprecation warnings."),
     *release("0.12.12", "2026-11-12",
              "Not published: the build script did not compile, so no 0.12.12 jars exist. Use 0.12.13."),
     *release("0.12.11", "2026-11-02",
-             "`useStylesheet(css, source, order)` adds a stylesheet given as text after the screen's own ones while the component is mounted, like a `<link>` added to the page, e.g. CSS your players write in a config file. It wins at the same specificity, stays through `/guilib reload`, a new text replaces it live, and a higher `order` stays last even when a lower sheet is replaced. Without a hook: `document.addStylesheet(sheet, order)`. See [useStylesheet](components.html#usestylesheet).",
+             "`useStylesheet(css, source, order)` adds a stylesheet given as text after the screen's own ones while the component is mounted, like a `<link>` added to the page, e.g. CSS your players write in a config file. It wins at the same specificity, stays through `/weaveui reload`, a new text replaces it live, and a higher `order` stays last even when a lower sheet is replaced. Without a hook: `document.addStylesheet(sheet, order)`. See [useStylesheet](components.html#usestylesheet).",
              "`Stylesheet.problems` lists every parse mistake as `source:line:col: message`, every time the sheet is parsed (the log shows each message only once), so you can show players what is wrong in their CSS. `useStylesheet` returns the parsed sheet for that.",
-             "CSS inspector: **Ctrl + Shift + C** in any GuiLib screen frames the element under the mouse and shows its selector, the path from the body and the matching rules with `file:line` in cascade order. Left click copies the selector, right click the path, Escape closes it. `screen.inspecting`, `GuiLibScreen.INSPECTOR_SHORTCUT = false`; `Inspector.selectorOf` / `pathOf` / `matchingRules` for your own tools. See [CSS inspector](getting-started.html#css-inspector)."),
+             "CSS inspector: **Ctrl + Shift + C** in any WeaveUI screen frames the element under the mouse and shows its selector, the path from the body and the matching rules with `file:line` in cascade order. Left click copies the selector, right click the path, Escape closes it. `screen.inspecting`, `WeaveUIScreen.INSPECTOR_SHORTCUT = false`; `Inspector.selectorOf` / `pathOf` / `matchingRules` for your own tools. See [CSS inspector](getting-started.html#css-inspector)."),
     *release("0.12.10", "2026-11-02",
              "`text-shadow` takes a comma-separated list like in browsers, the first shadow on top: `text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000` gives text a black outline that stays readable on any background. With the Minecraft font a single shadow is still Minecraft's own text shadow, several are drawn as copies of the text in their color and offset. The list animates pairwise and works with `filter`. `ComputedStyle.textShadows` and `TextStyle.shadows` hold the list; `textShadow` / `shadow` are the first one. See [CSS](css.html#text-visuals)."),
     *release("0.12.9", "2026-10-29",
              "**Fix:** a rounded box whose border and background are both set no longer shows a thin dark line between them. The background was drawn only inside the border, and the soft edges of both met there, so filled buttons, switches and selected chips with a border in the same color looked slightly shrunk. Under an opaque border the background now reaches the outer edge, like `background-clip: border-box` in browsers; with a see-through border the background still stops at the border, as before."),
     *release("0.12.8", "2026-10-27",
-             "**Fix:** `playerHead` with a `UUID` no longer keeps the default skin (Steve, Alex, …) when Mojang refused the skin lookup because of its rate limit, which happens when many heads load at once. Minecraft keeps such a failed lookup while the head is drawn, so GuiLib asks Mojang again itself, first after 5 s and then waiting twice as long each time (at most 2 minutes). See [playerHead](elements.html#playerhead)."),
+             "**Fix:** `playerHead` with a `UUID` no longer keeps the default skin (Steve, Alex, …) when Mojang refused the skin lookup because of its rate limit, which happens when many heads load at once. Minecraft keeps such a failed lookup while the head is drawn, so WeaveUI asks Mojang again itself, first after 5 s and then waiting twice as long each time (at most 2 minutes). See [playerHead](elements.html#playerhead)."),
     *release("0.12.7", "2026-10-22",
-             "`GuiLibHud` draws a GuiLib document on the HUD, outside any screen, for overlays and trackers: `render { … }` when the data changes, `draw(ctx, x, y, scale)` every frame. The content is laid out at its own size; `width`, `height` and `bounds(selector)` let the mod place it, keep it on the screen and hit-test parts of it. Paint commands are reused until the content changes, and `item`, `img` and `player-head` work like in screens. See [HUD documents](getting-started.html#hud)."),
+             "`WeaveUIHud` draws a WeaveUI document on the HUD, outside any screen, for overlays and trackers: `render { … }` when the data changes, `draw(ctx, x, y, scale)` every frame. The content is laid out at its own size; `width`, `height` and `bounds(selector)` let the mod place it, keep it on the screen and hit-test parts of it. Paint commands are reused until the content changes, and `item`, `img` and `player-head` work like in screens. See [HUD documents](getting-started.html#hud)."),
     *release("0.12.6", "2026-10-19",
              "`numberInput` with `Double` values takes `decimals`: typed values keep that many decimals while the buttons, arrows and wheel still move by `step`. Extra decimals show only when the value has them, so `step = 1.0, decimals = 1` shows `48` or `48.5`. Without `decimals` nothing changes. See [numberInput](controls.html#numberinput)."),
     *release("0.12.5", "2026-10-07",
@@ -1452,7 +1469,7 @@ changelog = Page("changelog", "Changelog", "Overview", "What changed in each Gui
     *release("0.12.3", "2026-10-04",
              "**Fix:** text follows color changes that need no new layout: a button going from `disabled` to enabled no longer keeps the `:disabled` text color until something else redraws the screen (same for `text-decoration` and `text-shadow`). No more need for a `key` per state as a workaround.",
              "PageUp/PageDown scroll scroll containers by most of a page, Home/End to the top/bottom, like browsers. See [scroll](elements.html#scroll).",
-             "The first screen after starting the game opens faster: GuiLib warms up its CSS, layout and paint code on a background thread at startup, and parsed stylesheets are cached between screens (no more parsing ua.css and your CSS on every open).",
+             "The first screen after starting the game opens faster: WeaveUI warms up its CSS, layout and paint code on a background thread at startup, and parsed stylesheets are cached between screens (no more parsing ua.css and your CSS on every open).",
              ),
     *release("0.12.2", "2026-10-04",
              "`useEscapeBack(enabled) { … }`: Escape goes back from a sub-page (details, settings) instead of closing the screen; menus, modals and inputs still get it first. See [Components](components.html#useescapeback).",
@@ -1465,8 +1482,8 @@ changelog = Page("changelog", "Changelog", "Overview", "What changed in each Gui
              "**Fix:** borders with a different width or color per side on a rounded box (`border-left: 3px solid green` on a card with `border-radius`) bend around the corners like in browsers instead of stopping where the curve begins. See [Differences from the web](differences.html#rendering).",
              ),
     *release("0.12.0", "2026-10-03",
-             "New page [How GuiLib works](internals.html): a detailed tour through the internals, from components and the reconciler over the cascade, layout and painting to drawing in Minecraft.",
-             "Metrics overlay: **Ctrl + F12** in any GuiLib screen (or `GuiLib.open(App, metrics = true)`) shows frame time, GuiLib's work per second, CPU, memory, GC, a leak check and cache sizes with live graphs. It doesn't count itself. See [Metrics overlay](getting-started.html#metrics-overlay).",
+             "New page [How WeaveUI works](internals.html): a detailed tour through the internals, from components and the reconciler over the cascade, layout and painting to drawing in Minecraft.",
+             "Metrics overlay: **Ctrl + F12** in any WeaveUI screen (or `WeaveUI.open(App, metrics = true)`) shows frame time, WeaveUI's work per second, CPU, memory, GC, a leak check and cache sizes with live graphs. It doesn't count itself. See [Metrics overlay](getting-started.html#metrics-overlay).",
              "Faster layout: only the parts of a screen that changed are laid out again, everything else keeps its layout. An animated or edited element no longer re-lays out the whole screen every frame (Showcase animation page: 1.4 ms → 0.4 ms per frame).",
              "**Fix:** the scroll size of a container counted its absolutely positioned children at their position from the previous frame (a scrollbar could flash for one frame); it now uses their current position, and positioned boxes whose containing block is further out no longer count, like browsers.",
              ),
@@ -1474,42 +1491,42 @@ changelog = Page("changelog", "Changelog", "Overview", "What changed in each Gui
              "`accent-color` recolors the checked/filled parts of controls (checkbox, radio, switch, sliders, segmented, tabs, chips) in a subtree: `.panel { accent-color: #e0b04a }`. See [CSS](css.html#theming).",
              "`caret-color` for inputs and textareas (inherited, animatable): `input { caret-color: #e0b04a }`. See [CSS](css.html#text-visuals).",
              "`::placeholder`: style the placeholder text of inputs and textareas, incl. `:focus::placeholder`. See [CSS](css.html#placeholder).",
-             "CSS `filter`: `grayscale()`, `sepia()`, `brightness()`, `contrast()`, `saturate()`, `hue-rotate()`, `invert()`, `opacity()`, `blur()` and `drop-shadow()`, on the element and everything inside it, animatable (`filter: grayscale(1)` → `none` on hover). Color functions work on everything GuiLib draws; `blur()` and `drop-shadow()` on boxes and images (text stays sharp). See [CSS](css.html#text-visuals).",
+             "CSS `filter`: `grayscale()`, `sepia()`, `brightness()`, `contrast()`, `saturate()`, `hue-rotate()`, `invert()`, `opacity()`, `blur()` and `drop-shadow()`, on the element and everything inside it, animatable (`filter: grayscale(1)` → `none` on hover). Color functions work on everything WeaveUI draws; `blur()` and `drop-shadow()` on boxes and images (text stays sharp). See [CSS](css.html#text-visuals).",
              "`aspect-ratio`, `outline` / `outline-offset` (follows `border-radius`, great for `:focus-visible` rings), `text-transform`, `word-break` / `overflow-wrap` (break long names and URLs), `line-clamp` / `-webkit-line-clamp` (N lines with \"…\"). See [CSS](css.html#layout).",
              "`background-size` (`cover`, `contain`, lengths), `background-position` (keywords, %, `right 10px bottom 5px`), `background-repeat` (`repeat-x`, `space`, `round` …), `background-origin` and `background-clip`, all per layer and in the `background` shorthand: `background: url(\"mymod:bg.png\") center / cover no-repeat`. Without any of size, position and repeat a layer is still stretched over the box as before. See [CSS](css.html#text-visuals).",
              "Tables: `table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, `caption`, `col`, `colgroup` with browser-like column sizing, `colSpan` / `rowSpan`, `border-collapse`, `border-spacing`, `table-layout: fixed`, `caption-side` and `vertical-align` in cells. Rows have boxes, so `tr:hover` and zebra rows work. See [Tables](elements.html#tables).",
-             "Turn off Minecraft's background blur per screen: `GuiLib.open(App, blurBackground = false)`, or live from a component with `useBackgroundBlur(enabled)` (e.g. a settings switch). The dark overlay stays. See [useBackgroundBlur](components.html#usebackgroundblur)."),
+             "Turn off Minecraft's background blur per screen: `WeaveUI.open(App, blurBackground = false)`, or live from a component with `useBackgroundBlur(enabled)` (e.g. a settings switch). The dark overlay stays. See [useBackgroundBlur](components.html#usebackgroundblur)."),
     *release("0.10.0", "2026-10-03",
-             "Every color of the built-in controls is now a `--guilib-*` variable (`--guilib-button`, `--guilib-surface-3`, `--guilib-text-subtle`, `--guilib-danger` …). A theme only overrides variables on `:root` instead of the control rules; the defaults look the same as before. See [Theming built-in controls](css.html#theming).",
+             "Every color of the built-in controls is now a `--weaveui-*` variable (`--weaveui-button`, `--weaveui-surface-3`, `--weaveui-text-subtle`, `--weaveui-danger` …). A theme only overrides variables on `:root` instead of the control rules; the defaults look the same as before. See [Theming built-in controls](css.html#theming).",
              "SVG images can be tinted from CSS: `currentColor` inside the SVG is the element's `color` (for `img` and `background-image`), so one icon file works on light and dark backgrounds and follows `:hover`. See [Tinting SVG icons](elements.html#svg-current-color).",
-             "`border-style: dashed` and `dotted` are drawn (before, they were drawn solid): Chrome-like dash spacing, round dots, rounded corners supported. Handy for drop zones: `border: 1px dashed var(--guilib-text-subtle)`.",
+             "`border-style: dashed` and `dotted` are drawn (before, they were drawn solid): Chrome-like dash spacing, round dots, rounded corners supported. Handy for drop zones: `border: 1px dashed var(--weaveui-text-subtle)`.",
              "`option(…, title = \"…\")`: hover text for single entries of `select`, `multiSelect`, `radioGroup`, `segmented` and `chips`. **Fix:** `title` tooltips are drawn above open menus and dropdowns instead of behind them.",
              "`numberInput`: Ctrl (Cmd) steps × 100 and Ctrl + Shift × 1000 (Shift stays × 10), for the buttons, arrow keys and the wheel; holding a button repeats with the multiplier of the press. Own factors with `stepMultiplier = { modifiers -> … }`.",
              "`numberInput` understands shorthand: type `100k`, `1.5m`, `2,5k` or `1b` (k / m / b = thousand / million / billion, `.` or `,` as decimal mark). The field keeps the text while you type and shows the number on blur or Enter; min/max and rounding apply as usual. Own formats with `parse = { text -> … }`.",
              "**Fix:** tooltips, `title` tips, select / multiSelect menus and the color popover no longer get cut off at the screen edges (small windows, high GUI scale): they flip to the other side when only that fits and are shifted inside the screen.",
-             "`option(…, className = \"legendary\", style = \"color: #ffaa00\")` for `select` / `multiSelect` (and `radioGroup`, `segmented`, `chips`): the class / style goes on the menu entry and on the chosen label in the box, so item names can be colored in the open list and in a multiple selection. The box now shows one `span.guilib-select-chosen` per chosen entry."),
+             "`option(…, className = \"legendary\", style = \"color: #ffaa00\")` for `select` / `multiSelect` (and `radioGroup`, `segmented`, `chips`): the class / style goes on the menu entry and on the chosen label in the box, so item names can be colored in the open list and in a multiple selection. The box now shows one `span.weaveui-select-chosen` per chosen entry."),
     *release("0.9.0", "2026-10-03",
-             "Minecraft 26.3 support: artifact `net.sbo:guilib-26.3-fabric`. Everything works the same as on 26.1.2 / 26.2 (typing, shortcuts, IME, cursors, shaders).",
+             "Minecraft 26.3 support: artifact `net.sbo:weaveui-26.3-fabric`. Everything works the same as on 26.1.2 / 26.2 (typing, shortcuts, IME, cursors, shaders).",
              "On 26.3 `KeyboardEvent.keyCode` is Minecraft's new raw key code (an SDL scancode instead of a GLFW key code). Compare `key` (`\"Enter\"`, `\"a\"` …) instead, which is the same on every version."),
     *release("0.8.1", "2026-10-02",
              "**Fix:** crash `Scissor size must be >0, was 0x0` when an element with its own clip (`overflow: hidden/auto`, e.g. a scroll box) was scrolled completely out of view inside another scroll container (0.8.0 only)."),
     *release("0.8.0", "2026-10-02",
              "`useAsync { … }`, `useFuture { … }` and `usePromise { resolve, reject -> … }`: load data in the background (HTTP, files) and render `loading` / `value` / `error`, with `reload()`; outdated results are dropped.",
-             "Faster rendering (2-8x less time per frame on big screens): GuiLib adds its elements to Minecraft's GUI layers directly instead of through Minecraft's overlap search (which got slow with many elements), gradients are cached instead of rebuilt on every repaint, animated screens are laid out and painted once per frame instead of twice, and drawn text no longer allocates every frame.",
+             "Faster rendering (2-8x less time per frame on big screens): WeaveUI adds its elements to Minecraft's GUI layers directly instead of through Minecraft's overlap search (which got slow with many elements), gradients are cached instead of rebuilt on every repaint, animated screens are laid out and painted once per frame instead of twice, and drawn text no longer allocates every frame.",
              "**Fix:** a finished `@keyframes` animation no longer plays again whenever its element is restyled (hover, class or inline style changes). Sortable items with an entry animation jumped back to their old place over and over while being dragged."),
     *release("0.7.0", "2026-10-02",
              "**Fix:** `textarea(rows = n)` is exactly n lines tall (it was slightly too short, so n lines already showed a scrollbar), also with custom padding or borders.",
              "**Fix:** the `textarea` caret and selection were 1px off (right and down) when the field has a border.",
              "**Fix:** `text-align: center` / `right` on `input` and `textarea`: the caret, the selection and mouse clicks now follow the aligned text (before only the text moved).",
-             "**Fix:** `entity(...)` models were drawn at the wrong place (or not at all) with an own screen scale (`useScreenScale`, `GuiLib.open(…, scale = …)`).",
+             "**Fix:** `entity(...)` models were drawn at the wrong place (or not at all) with an own screen scale (`useScreenScale`, `WeaveUI.open(…, scale = …)`).",
              "Grid `repeat(auto-fit, …)` now collapses empty repeated tracks like browsers (before it behaved like `auto-fill`), so a few items stretch over the whole row.",
-             "Scrollbars that hide when idle: add the class `guilib-autohide` to a scroll container; it fades out 600 ms after scrolling stops and comes back on scroll or hover. Built on the new GuiLib-only pseudo-class `:scrolling`, which you can use for your own effects.",
+             "Scrollbars that hide when idle: add the class `weaveui-autohide` to a scroll container; it fades out 600 ms after scrolling stops and comes back on scroll or hover. Built on the new WeaveUI-only pseudo-class `:scrolling`, which you can use for your own effects.",
              "`:nth-child(An+B of S)` / `:nth-last-child(… of S)`: count only siblings matching a selector list, e.g. zebra rows that skip hidden ones with `.row:nth-child(even of :not(.hidden))`.",
              "**Fix:** sibling selectors like `.a:hover + .b` or `.a.active ~ .b` now update when the earlier sibling's state or classes change.",
-             "Own GUI scale per screen: `useScreenScale(2.5f)` / `GuiLib.open(…, scale = …)`, independent of Minecraft's, also fractional; everything incl. portals is laid out and drawn with it, text stays sharp, `vw`/`vh` and `@media (resolution)` follow, changes apply live.",
+             "Own GUI scale per screen: `useScreenScale(2.5f)` / `WeaveUI.open(…, scale = …)`, independent of Minecraft's, also fractional; everything incl. portals is laid out and drawn with it, text stays sharp, `vw`/`vh` and `@media (resolution)` follow, changes apply live.",
              "**Fix:** text is re-measured when the GUI scale changes even if no style changes (widths snap to the new pixel grid).",
-             "`@supports` with `(property: value)`, `selector(…)`, `not` / `and` / `or` (true when GuiLib can parse it), for CSS fallbacks.",
-             "`useBodyClass` / `useBodyStyle` and DOM-like `classList.add/remove/toggle`, `setStyleProperty` on elements (and `GuiLib.currentDocument()`): switch a theme or font at runtime without reopening the screen.",
+             "`@supports` with `(property: value)`, `selector(…)`, `not` / `and` / `or` (true when WeaveUI can parse it), for CSS fallbacks.",
+             "`useBodyClass` / `useBodyStyle` and DOM-like `classList.add/remove/toggle`, `setStyleProperty` on elements (and `WeaveUI.currentDocument()`): switch a theme or font at runtime without reopening the screen.",
              "`@font-face` in stylesheets: declare your own TTF/OTF fonts (`src: url(\"mymod:fonts/x.ttf\")`, `font-weight` incl. ranges, `font-style`).",
              "`sortableList(group = …)`: an item can be dropped anywhere in a list's column (below a short list, or into an empty list without a `min-height`).",
              "**Fix:** sortable items with their own margins (e.g. one item with `margin-top`) no longer make the other items shift by the wrong distance while dragging.",
