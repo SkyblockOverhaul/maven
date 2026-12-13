@@ -1,6 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="1" y="1" width="30" height="30" rx="8" fill="#1e1f22" stroke="#3f4147" stroke-width="2"/>
-  <rect x="7" y="8" width="8" height="16" rx="2.5" fill="#5b8def"/>
-  <rect x="17" y="8" width="8" height="7" rx="2.5" fill="#f2f3f5"/>
-  <rect x="17" y="17" width="8" height="7" rx="2.5" fill="#949ba4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23252a"/>
+      <stop offset="1" stop-color="#18191c"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7fe6"/>
+      <stop offset="1" stop-color="#7aa5f5"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfe8ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M27 17 L40.5 47" stroke="#000" stroke-width="11" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="M10 17 L23.5 47 L37 17" stroke="url(#a)" mask="url(#gap)"/>
+    <path d="M27 17 L40.5 47 L54 17" stroke="url(#b)"/>
+  </g>
 </svg>
