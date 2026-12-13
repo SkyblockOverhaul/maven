@@ -369,7 +369,7 @@ Minecraft         GUI render states + WeaveUI's shaders
            "after something Minecraft placed itself. This keeps the CSS order exact while big static screens still batch "
            "into a few draw calls."),
         p("The shaders are written for the vanilla GUI vertex formats and work with every graphics backend Minecraft "
-          "offers; for 26.3 a generated copy with explicit locations is compiled to SPIR-V.")),
+          "offers; for 26.3 and 26.4 a generated copy with explicit locations is compiled to SPIR-V.")),
 
     # -----------------------------------------------------------------------------------------------------------------
     h2("Text and fonts", "fonts"),

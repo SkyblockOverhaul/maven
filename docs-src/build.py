@@ -13,8 +13,8 @@ import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(ROOT), "weaveui")
-VERSION = "0.13.0"
-MC_VERSIONS = ["26.1.2", "26.2", "26.3"]
+VERSION = "0.14.0"
+MC_VERSIONS = ["26.1.2", "26.2", "26.3", "26.4"]
 
 
 KOFI_URL = "https://ko-fi.com/skyblock_overhaul"

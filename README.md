@@ -13,7 +13,7 @@ repositories {
 
 | Artifact | Description |
 |---|---|
-| `net.sbo:weaveui-26.1.2-fabric`, `net.sbo:weaveui-26.2-fabric`, `net.sbo:weaveui-26.3-fabric` | [WeaveUI](https://github.com/SkyblockOverhaul/SBO-WeaveUI) – web-style UI library (WeaveUI License), from 0.13.0 |
+| `net.sbo:weaveui-26.1.2-fabric`, `net.sbo:weaveui-26.2-fabric`, `net.sbo:weaveui-26.3-fabric`, `net.sbo:weaveui-26.4-fabric` | [WeaveUI](https://github.com/SkyblockOverhaul/SBO-WeaveUI) – web-style UI library (WeaveUI License), from 0.13.0 |
 | `net.sbo:guilib-<mc>-fabric` | GuiLib, the former name of WeaveUI (LGPL-3.0). Releases up to 0.12.20, no more updates |
 
 Artifacts are published automatically by the release workflows of the respective projects. Do not edit by hand.

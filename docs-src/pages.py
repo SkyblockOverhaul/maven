@@ -35,7 +35,7 @@ body { display: flex; align-items: center; justify-content: center; }
 .primary:hover { background-color: #6f9cf2; }
 """, "css", "CSS"),
         '<div class="badges">' + "".join(f'<span class="badge">{esc(b)}</span>' for b in [
-            f"Version {VERSION}", "Minecraft 26.1.2, 26.2 & 26.3", "Fabric", "Kotlin", "WeaveUI License"]) + "</div>"),
+            f"Version {VERSION}", "Minecraft 26.1.2, 26.2, 26.3 & 26.4", "Fabric", "Kotlin", "WeaveUI License"]) + "</div>"),
     h2("Why WeaveUI"),
     raw(p("Developers and AI models already know HTML, React and CSS extremely well. WeaveUI keeps their names and "
           "behaviour wherever possible (`padding`, `justify-content`, `:hover`, `useState`, `onClick`, `className`, "
@@ -80,7 +80,7 @@ getting_started = Page("getting-started", "Getting started", "Overview", (
     "Add WeaveUI to a Fabric mod, write a component and a stylesheet, and open it as a screen."), [
     h2("Installation"),
     raw(p("WeaveUI is a Fabric mod published as `net.sbo:weaveui-<mc>-fabric` to the SkyblockOverhaul Maven repository. "
-          "Pick the artifact for your Minecraft version (`26.1.2-fabric`, `26.2-fabric` or `26.3-fabric`) and bundle it jar-in-jar:"),
+          "Pick the artifact for your Minecraft version (`26.1.2-fabric`, `26.2-fabric`, `26.3-fabric` or `26.4-fabric`) and bundle it jar-in-jar:"),
         code(f"""
 repositories {{
     exclusiveContent {{
@@ -1081,7 +1081,7 @@ scroll(onScroll = { e -> atBottom = e.scrollTop >= maxScroll })
         ["`UIEvent`", "all", "`type`, `target`, `currentTarget`, `stopPropagation()`, `preventDefault()`, `defaultPrevented`"],
         ["`MouseEvent`", "`click` `dblclick` `contextmenu` `mousedown` `mouseup` `mousemove` `mouseenter` `mouseleave`", "`clientX`, `clientY` (GUI px), `offsetX`, `offsetY`, `button` (0 left, 1 middle, 2 right), `shiftKey`, `ctrlKey`, `altKey`"],
         ["`WheelEvent`", "`wheel`", "`deltaX`, `deltaY` (px, positive = down) + mouse fields"],
-        ["`KeyboardEvent`", "`keydown` `keyup`", "`key` (DOM names), `keyCode` (raw: GLFW key code up to 26.2, SDL scancode on 26.3 - prefer `key`), `modifiers`, `shiftKey`, `ctrlKey`, `repeat`"],
+        ["`KeyboardEvent`", "`keydown` `keyup`", "`key` (DOM names), `keyCode` (raw: GLFW key code up to 26.2, SDL scancode from 26.3 on - prefer `key`), `modifiers`, `shiftKey`, `ctrlKey`, `repeat`"],
         ["`InputEvent`", "`input` `change`", "`value`, `checked`"],
         ["`FocusEvent`", "`focus` `blur`", "`relatedTarget`"],
         ["`ScrollEvent`", "`scroll`", "`scrollLeft`, `scrollTop`"],
@@ -1411,6 +1411,9 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.14.0", "2026-12-13",
+             "Minecraft 26.4 support: artifact `net.sbo:weaveui-26.4-fabric`. Everything works the same as on the other versions; no API changes.",
+             "The 26.4 artifact needs Fabric Loader 0.20.0 or newer (Fabric API for 26.4 requires it). The other artifacts still work with Loader 0.19.5."),
     *release("0.13.0", "2026-12-13",
              "**Breaking: GuiLib is now WeaveUI.** \"GuiLib\" was too generic a name. Other mods use names like `modname-guilib` for their own GUI code, so a mod id `guilib` in logs, crash reports and mod lists was easy to mistake for one of them, and it was hard to tell which mod a log line came from. WeaveUI is a name only this library uses.",
              "Everything that carried the old name was renamed. Nothing else changed in this release: no API or behaviour changes besides the names. See the table below for what to change in your mod.",
