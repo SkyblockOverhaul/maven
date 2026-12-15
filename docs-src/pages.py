@@ -587,7 +587,9 @@ button(className = "refresh") { img("mymod:icons/refresh.svg"); +"Refresh" }
                 ("followMouse", "Boolean", "false", "Look at the mouse cursor."),
                 ("lookX", "Float", "0f", "Look offset in px when not following the mouse."),
                 ("lookY", "Float", "0f", "Look offset in px when not following the mouse."),
-                ("scale", "Float", "1f", "Extra scale on top of fitting the box.")] + common("className", "id", "style", "key"),
+                ("scale", "Float", "1f", "Extra scale on top of fitting the box."),
+                ("glow", "Int?", "null", "Draws a ring in this color (ARGB, e.g. `0xFF55FF55.toInt()`) around the model, like Minecraft's glowing effect (since 0.14.1).")] + common("className", "id", "style", "key"),
+        notes=["CSS `opacity` on the element or a parent fades the model (since 0.14.1). Before, entities were always drawn fully opaque."],
         example="""
 val me = useMemo { FakePlayer.ofLocalPlayer() }   // create once; null without a world
 val notch = useMemo { FakePlayer.of("Notch") }
@@ -1411,6 +1413,10 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.14.1", "2026-12-15",
+             "`entity(...)`: new `glow` parameter. It draws a ring in that color (ARGB) around the model, like Minecraft's glowing effect.",
+             "`entity(...)`: CSS `opacity` on the element or a parent now fades the model. Before, entities were always drawn fully opaque.",
+             "Models without glow and opacity are drawn by Minecraft exactly as before. With one of them WeaveUI draws the entity with its own picture-in-picture renderer."),
     *release("0.14.0", "2026-12-13",
              "Minecraft 26.4 support: artifact `net.sbo:weaveui-26.4-fabric`. Everything works the same as on the other versions; no API changes.",
              "The 26.4 artifact needs Fabric Loader 0.20.0 or newer (Fabric API for 26.4 requires it). The other artifacts still work with Loader 0.19.5."),
