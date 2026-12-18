@@ -13,7 +13,7 @@ import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(ROOT), "weaveui")
-VERSION = "0.14.1"
+VERSION = "0.14.2"
 MC_VERSIONS = ["26.1.2", "26.2", "26.3", "26.4"]
 
 

@@ -190,8 +190,8 @@ WeaveUI.open(listOf("mymod:ui/hello.css")) { div(className = "hello") { +"Hi!" }
             ("draw(ctx, x, y, scale)", "GuiGraphicsExtractor, Float, Float, Float = 1f", None, "Draws it with its top left corner at GUI position (`x`, `y`). Text and SVGs are rasterized for the drawn size, so they stay sharp at any `scale`."),
             ("width / height", "Float", None, "Size of the content in GUI px at scale 1, as of the last `draw` (0 before the first)."),
             ("bounds(selector)", "String → Rect?", None, "Where the first element matching the CSS selector is, relative to the content's top left in GUI px at scale 1 (as of the last `draw`). For hit-testing a part yourself, e.g. a button: the HUD gets no mouse input."),
-            ("reloadStylesheets()", "", None, "Reloads the stylesheets, e.g. after a resource reload."),
-            ("unmount()", "", None, "Unmounts the content and runs effect cleanups."),
+            ("reloadStylesheets()", "", None, "Reloads the stylesheets. Resource reloads, `/weaveui reload` and CSS hot reload already do this for every HUD that is not unmounted (since 0.14.2), so call it only when the CSS changed some other way."),
+            ("unmount()", "", None, "Unmounts the content and runs effect cleanups. From then on stylesheet reloads skip the HUD."),
         ],
         example="""
 val hud = WeaveUIHud(listOf("mymod:ui/tracker.css"))
@@ -1413,6 +1413,10 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.14.2", "2026-12-18",
+             "`WeaveUIHud`: resource reloads, `/weaveui reload` and CSS hot reload now restyle every HUD that is not unmounted, like open screens. Before, a HUD kept its CSS until its mod called `reloadStylesheets()`.",
+             "Opening a screen reuses the parsed stylesheets without reading the resources again; a resource reload checks them again and refreshes open screens. Unchanged CSS is not parsed again.",
+             "The CSS tokenizer builds fewer temporary strings for numbers and names."),
     *release("0.14.1", "2026-12-15",
              "`entity(...)`: new `glow` parameter. It draws a ring in that color (ARGB) around the model, like Minecraft's glowing effect.",
              "`entity(...)`: CSS `opacity` on the element or a parent now fades the model. Before, entities were always drawn fully opaque.",
