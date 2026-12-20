@@ -211,7 +211,7 @@ hud.draw(ctx, 10f, 10f, scale = 1.5f)
     h2("Stylesheets & resources"),
     raw(ul("CSS files live in your mod's resources and are referenced by resource location: `\"mymod:ui/app.css\"` → `src/main/resources/assets/mymod/ui/app.css`.",
            "Several stylesheets can be passed; later ones win on equal specificity. WeaveUI's built-in stylesheet (`assets/weaveui/css/ua.css`) has the lowest priority, so you can override every built-in control.",
-           "Images (`img`, `background-image: url(...)`, `border-image`) use resource locations too: `\"mymod:textures/gui/logo.png\"` (PNG, APNG, JPEG, BMP, TGA, SVG or animated GIF). Files outside the resources work through [image folders](elements.html#image-files) (since 0.15.0).",
+           "Images (`img`, `background-image: url(...)`, `border-image`) use resource locations too: `\"mymod:textures/gui/logo.png\"` (PNG, APNG, JPEG, BMP, TGA, WebP, SVG or animated GIF). Files outside the resources work through [image folders](elements.html#image-files) (since 0.15.0).",
            "Invalid CSS never crashes: unknown properties and values are skipped with a warning (`file:line:col`, with \"did you mean …\") in the log.")),
     h2("Development workflow"),
     raw(ul("`/weaveui showcase` opens a demo of every feature (the screenshots on this site are taken from it).",
@@ -552,7 +552,7 @@ scroll(className = "list", style = "max-height: 120px") {
     for (p in parties) PartyRow(p, key = p.id)
 }
 """, img=("scroll.png", "Scroll containers, horizontal scrolling and scrollbar styling")),
-    api("img", "tag", "An image from your resources (PNG, SVG or GIF; since 0.15.0 also APNG, JPEG, BMP and TGA) or from an [image folder](#image-files). Its natural size is the image size; `object-fit` is supported. Animated GIFs (since 0.3.1) loop like in a browser; all images with the same `src` play in sync. GIFs are decoded in the background: a big one stays empty for a moment instead of freezing the game. `currentColor` inside an SVG is the element's CSS `color`, so one icon file can be tinted from CSS (see below).",
+    api("img", "tag", "An image from your resources (PNG, SVG or GIF; since 0.15.0 also APNG, JPEG, BMP, TGA and WebP) or from an [image folder](#image-files). Its natural size is the image size; `object-fit` is supported. Animated GIFs (since 0.3.1) loop like in a browser; all images with the same `src` play in sync. GIFs are decoded in the background: a big one stays empty for a moment instead of freezing the game. `currentColor` inside an SVG is the element's CSS `color`, so one icon file can be tinted from CSS (see below).",
         params=[("src", "String", None, "Resource location, e.g. `\"mymod:textures/gui/logo.png\"`."),
                 ("alt", "String?", "null", "Alternative text.")] + common("className", "id", "style", "key"),
         example='img("mymod:textures/gui/logo.svg", className = "logo", style = "width: 32px; height: 32px")',
@@ -587,7 +587,7 @@ Images.addFolder("mymod", dir)
 img(Images.fileSrc("mymod", "panel.png"))
 div(style = "background-image: url('file:mymod/stars.gif'); background-size: cover")
 """, "kotlin", "Kotlin"),
-        ul("Formats come from the file content, not the name: PNG, APNG, JPEG, BMP, GIF, TGA (by its `.tga` name, the format has no signature) and SVG (by its `.svg` name). WebP is recognized but not decoded yet.",
+        ul("Formats come from the file content, not the name: PNG, APNG, JPEG, BMP, GIF, WebP (lossy, lossless, alpha and animated), TGA (by its `.tga` name, the format has no signature) and SVG (by its `.svg` name).",
            "Raster images are decoded off the render thread; until then nothing is drawn. Animated GIF and APNG frames are composited like in a browser. Images above 4096 px are scaled down, files above 32 MB are refused.",
            "Files are read once and cached. When a file changes, call `Images.invalidate(src)` or `Images.invalidateFolder(name)`. `Images.revision` changes with every invalidation, so a view can key on it to repaint.",
            "Broken or missing files draw nothing and log one warning, they never crash."),
@@ -1434,7 +1434,7 @@ def release(ver, date, *items):
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
     *release("0.15.0", "unreleased",
              "Image folders: `Images.addFolder(name, dir)` registers a folder on disk. `file:<name>/<path>` sources load from it in `img`, `background-image` and `border-image`. `Images.invalidate` and `Images.invalidateFolder` drop cached files after a change. See [Images from files](elements.html#image-files).",
-             "New image formats: APNG (animated, composited like a browser), JPEG, BMP and TGA, from resources and from files. The format comes from the file content. Raster images above 4096 px are scaled down.",
+             "New image formats: APNG (animated, composited like a browser), JPEG, BMP, TGA and WebP (lossy, lossless, alpha and animated, decoded by WeaveUI itself without native code), from resources and from files. The format comes from the file content. Raster images above 4096 px are scaled down.",
              "`border-image` and its longhands: 9-slice frames with `stretch`, `repeat`, `round` and `space`, `fill` and `outset`. All nine parts of one image are drawn in one batch and cut once per display list.",
              "`image-rendering`: `smooth` samples images linearly, `pixelated` keeps them sharp. The default `auto` stays nearest like before.",
              "Images follow `border-radius` with anti-aliased corners: `img`, stretched backgrounds and every copy of a sized, positioned or tiled `url()` background. Before, images were always drawn square."),
