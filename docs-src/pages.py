@@ -211,7 +211,7 @@ hud.draw(ctx, 10f, 10f, scale = 1.5f)
     h2("Stylesheets & resources"),
     raw(ul("CSS files live in your mod's resources and are referenced by resource location: `\"mymod:ui/app.css\"` → `src/main/resources/assets/mymod/ui/app.css`.",
            "Several stylesheets can be passed; later ones win on equal specificity. WeaveUI's built-in stylesheet (`assets/weaveui/css/ua.css`) has the lowest priority, so you can override every built-in control.",
-           "Images (`img`, `background-image: url(...)`) use resource locations too: `\"mymod:textures/gui/logo.png\"` (PNG, SVG or animated GIF).",
+           "Images (`img`, `background-image: url(...)`, `border-image`) use resource locations too: `\"mymod:textures/gui/logo.png\"` (PNG, APNG, JPEG, BMP, TGA, SVG or animated GIF). Files outside the resources work through [image folders](elements.html#image-files) (since 0.15.0).",
            "Invalid CSS never crashes: unknown properties and values are skipped with a warning (`file:line:col`, with \"did you mean …\") in the log.")),
     h2("Development workflow"),
     raw(ul("`/weaveui showcase` opens a demo of every feature (the screenshots on this site are taken from it).",
@@ -552,7 +552,7 @@ scroll(className = "list", style = "max-height: 120px") {
     for (p in parties) PartyRow(p, key = p.id)
 }
 """, img=("scroll.png", "Scroll containers, horizontal scrolling and scrollbar styling")),
-    api("img", "tag", "An image from your resources (PNG, SVG or GIF). Its natural size is the image size; `object-fit` is supported. Animated GIFs (since 0.3.1) loop like in a browser; all images with the same `src` play in sync. GIFs are decoded in the background: a big one stays empty for a moment instead of freezing the game. `currentColor` inside an SVG is the element's CSS `color`, so one icon file can be tinted from CSS (see below).",
+    api("img", "tag", "An image from your resources (PNG, SVG or GIF; since 0.15.0 also APNG, JPEG, BMP and TGA) or from an [image folder](#image-files). Its natural size is the image size; `object-fit` is supported. Animated GIFs (since 0.3.1) loop like in a browser; all images with the same `src` play in sync. GIFs are decoded in the background: a big one stays empty for a moment instead of freezing the game. `currentColor` inside an SVG is the element's CSS `color`, so one icon file can be tinted from CSS (see below).",
         params=[("src", "String", None, "Resource location, e.g. `\"mymod:textures/gui/logo.png\"`."),
                 ("alt", "String?", "null", "Alternative text.")] + common("className", "id", "style", "key"),
         example='img("mymod:textures/gui/logo.svg", className = "logo", style = "width: 32px; height: 32px")',
@@ -576,6 +576,22 @@ button(className = "refresh") { img("mymod:icons/refresh.svg"); +"Refresh" }
              "`background-image: url(…)`. Parts with a fixed color stay as they are, and a `color` attribute on the root "
              "`<svg>` wins. Each color is rasterized once and cached, so animating `color` on a big SVG costs a "
              "re-rasterization per frame.")),
+    h3("Images from files", "image-files"),
+    raw(p("Since 0.15.0 images can come from a folder on disk, for example images your users drop into the config folder. "
+          "Register the folder once under a name. Sources of the form `file:<name>/<path>` then load from it in `img`, "
+          "`background-image` and `border-image`. A path that leaves the folder is refused."),
+        code("""
+val dir = FabricLoader.getInstance().configDir.resolve("mymod/textures")
+Images.addFolder("mymod", dir)
+
+img(Images.fileSrc("mymod", "panel.png"))
+div(style = "background-image: url('file:mymod/stars.gif'); background-size: cover")
+""", "kotlin", "Kotlin"),
+        ul("Formats come from the file content, not the name: PNG, APNG, JPEG, BMP, GIF, TGA (by its `.tga` name, the format has no signature) and SVG (by its `.svg` name). WebP is recognized but not decoded yet.",
+           "Raster images are decoded off the render thread; until then nothing is drawn. Animated GIF and APNG frames are composited like in a browser. Images above 4096 px are scaled down, files above 32 MB are refused.",
+           "Files are read once and cached. When a file changes, call `Images.invalidate(src)` or `Images.invalidateFolder(name)`. `Images.revision` changes with every invalidation, so a view can key on it to repaint.",
+           "Broken or missing files draw nothing and log one warning, they never crash."),
+        note("`Images.EXTENSIONS` lists the file name extensions WeaveUI can load, handy for a file picker filter.")),
     api("item", "WeaveUI tag", "Renders a Minecraft item stack like in an inventory slot (16×16 by default; size it with CSS). Needs a loaded world.",
         params=[("stack", "ItemStack", None, "The item stack (typed `Any` so the core stays Minecraft-free)."),
                 ("decorations", "Boolean", "true", "Show count and durability bar."),
@@ -1195,7 +1211,8 @@ css = Page("css", "CSS", "Reference", (
         ["Background layout", "Per layer (comma lists, cycled): `background-size` (`auto` `cover` `contain`, one or two lengths/%; `auto` keeps the ratio), `background-position` (`center`, `right top`, `25% 75%`, `right 10px bottom 5px`), `background-repeat` (`repeat` `no-repeat` `repeat-x` `repeat-y` `space` `round`, or two values), `background-origin` (`padding-box` default, `border-box`, `content-box`), `background-clip` (`border-box` default, `padding-box`, `content-box`; the color follows the bottom layer). Shorthand: `background: #111 url(\"mymod:bg.png\") center / cover no-repeat`. **WeaveUI default:** a layer without size, position and repeat is stretched over the box (browsers draw it at natural size and tile it); set any of them for web behavior. See [Differences](differences.html)."],
         ["Shadow", "`box-shadow`: `none` or a comma list of `[inset] <x> <y> [<blur> [<spread>]] [<color>]` (first on top, color defaults to `currentColor`). Real Gaussian blur that follows `border-radius`; outer shadows are never drawn under the box, so translucent backgrounds stay clean. Animatable."],
         ["Filter", "`filter`: `brightness()` `contrast()` `grayscale()` `sepia()` `saturate()` `hue-rotate()` `invert()` `opacity()` `blur()` `drop-shadow(<x> <y> [<blur>] [<color>])`, applied to the element and everything inside it (positioned descendants too). Color functions are exact for boxes, text, gradients and images. `blur()` works on boxes, borders, shadows and images; text and gradients stay sharp. `drop-shadow()` follows rounded boxes, image alpha and text (unblurred for text). Items, entities, player heads and animated GIFs aren't filtered. Animatable, e.g. `.card { filter: grayscale(1); transition: filter 300ms } .card:hover { filter: none }`."],
-        ["Visual", "`opacity` `visibility` `object-fit`"],
+        ["Border image", "`border-image` `border-image-source` `border-image-slice` `border-image-width` `border-image-outset` `border-image-repeat` (since 0.15.0): 9-slice frames. `slice` cuts the image in image px or %, `fill` also draws the middle. `width` takes lengths, % of the area, numbers (times `border-width`) or `auto` (the slice size). A length works without any `border-width`, so the frame takes no layout space. `repeat`: `stretch` `repeat` `round` `space`, one or two values. A loaded border image replaces the border styles like CSS. Example: `border-image: url('mymod:frame.png') 6 fill / 6px round`."],
+        ["Visual", "`opacity` `visibility` `object-fit` `image-rendering` (since 0.15.0: `auto` `smooth` `high-quality` `pixelated` `crisp-edges`; see [Differences](differences.html))"],
         ["Interaction", "`cursor` (`auto` `default` `pointer` `text` `not-allowed` `crosshair` `move` `ns-resize` `ew-resize` `row-resize` `col-resize` `grab` `grabbing` `none`; `none` hides the system cursor (draw your own at the mouse with `onMouseMove`); a drag cursor stays while the left button is held), `pointer-events`, `user-select` (parsed only), `caret-color` (`auto` = text color, or a color; inherited, animatable) for inputs and textareas, `accent-color` (`auto` or a color; inherited) for the checked/filled parts of checkboxes, radios, switches, sliders, segmented/tab indicators and selected chips – not focus borders or menus (use `--weaveui-accent` for a whole theme)"],
         ["Generated content", "`content` (strings, `attr(name)`, `none` / `normal`), only on `::before` / `::after`"],
     ]), shot("boxes.png", "Rounded corners, borders (solid, dashed, dotted), gradients, shadows and opacity, drawn by WeaveUI's own anti-aliased shader"),
@@ -1323,10 +1340,12 @@ differences = Page("differences", "Differences from the web", "Guide", (
     raw(ul("3D transforms (a `transform` containing them is ignored).",
            "`@import`, pseudo-elements other than `::before` / `::after` / `::placeholder`.",
            "`float`, subgrid, named grid lines.",
-           "Backgrounds: a `url()` or gradient layer without `background-size` / `-position` / `-repeat` is stretched over the box (browsers: natural size, tiled). Copies of a positioned or tiled layer have square corners (`border-radius` doesn't cut them).",
+           "Backgrounds: a `url()` or gradient layer without `background-size` / `-position` / `-repeat` is stretched over the box (browsers: natural size, tiled). Since 0.15.0 images follow `border-radius`, also every copy of a positioned or tiled `url()` layer (gradient copies stay square).",
            "`filter`: `blur()` keeps text and gradients sharp and `drop-shadow()` of text isn't blurred (there is no offscreen pass: each box, text run and image is filtered on its own); items, entities, player heads and animated GIFs aren't filtered; `url()` SVG filters and `backdrop-filter` aren't supported.",
            "Tables: `col` backgrounds, `visibility: collapse`, `empty-cells`. A `rowspan` cell is painted before the later rows it covers, so their backgrounds hide its lower part. Collapsed borders keep the color of the cell painted last.",
-           "Images are resource locations (PNG, SVG or GIF), no URLs.",
+           "Images are resource locations or files in registered [image folders](elements.html#image-files), no URLs.",
+           "`image-rendering: auto` samples nearest like Minecraft textures, so pixel art stays crisp (browsers smooth it). Use `smooth` for photos and scaled artwork.",
+           "`border-image` ignores `border-radius` like browsers. Its middle part is drawn only with `fill`.",
            "`currentColor` inside an SVG image is the element's CSS `color` (browsers use black for `<img>` SVGs).")),
 ])
 
@@ -1413,6 +1432,12 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.15.0", "unreleased",
+             "Image folders: `Images.addFolder(name, dir)` registers a folder on disk. `file:<name>/<path>` sources load from it in `img`, `background-image` and `border-image`. `Images.invalidate` and `Images.invalidateFolder` drop cached files after a change. See [Images from files](elements.html#image-files).",
+             "New image formats: APNG (animated, composited like a browser), JPEG, BMP and TGA, from resources and from files. The format comes from the file content. Raster images above 4096 px are scaled down.",
+             "`border-image` and its longhands: 9-slice frames with `stretch`, `repeat`, `round` and `space`, `fill` and `outset`. All nine parts of one image are drawn in one batch and cut once per display list.",
+             "`image-rendering`: `smooth` samples images linearly, `pixelated` keeps them sharp. The default `auto` stays nearest like before.",
+             "Images follow `border-radius` with anti-aliased corners: `img`, stretched backgrounds and every copy of a sized, positioned or tiled `url()` background. Before, images were always drawn square."),
     *release("0.14.2", "2026-12-18",
              "`WeaveUIHud`: resource reloads, `/weaveui reload` and CSS hot reload now restyle every HUD that is not unmounted, like open screens. Before, a HUD kept its CSS until its mod called `reloadStylesheets()`.",
              "Opening a screen reuses the parsed stylesheets without reading the resources again; a resource reload checks them again and refreshes open screens. Unchanged CSS is not parsed again.",
