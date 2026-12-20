@@ -647,6 +647,10 @@ portal {
           "covers every weight (variable fonts are drawn at their default instance). Fonts are global: a family declared once works in every screen."),
         code('@font-face {\n    font-family: "Roboto";\n    src: url("mymod:fonts/roboto-regular.ttf") format("truetype");\n}\n@font-face {\n    font-family: "Roboto";\n    src: url("mymod:fonts/roboto-bold.ttf");\n    font-weight: bold;\n}\n.title { font-family: "Roboto", inter; }'),
         code('// The same in code:\nFontManager.register("roboto", 400, false, "mymod:fonts/roboto-regular.ttf")\nFontManager.register("roboto", 700, false, "mymod:fonts/roboto-bold.ttf")'),
+        p("Since 0.15.0 fonts can also come from files on disk, for example fonts your users drop into a config folder. "
+          "`FontManager.registerFile(family, path)` registers one TTF or OTF file for every weight and style (up to 16 MB, loaded on first use). "
+          "Calling it again for the same path after the file changed loads the new file. `FontManager.unregister(family)` forgets a family; text falls back to the default font on its next layout."),
+        code('FontManager.registerFile("my-font", configDir.resolve("fonts/MyFont.ttf"))\n// in CSS: font-family: my-font;'),
         shot("text.png", "Text: weights, sizes, wrapping, ellipsis, § codes and the Minecraft font")),
 ])
 
@@ -1436,6 +1440,7 @@ changelog = Page("changelog", "Changelog", "Overview", "What changed in each Wea
              "Image folders: `Images.addFolder(name, dir)` registers a folder on disk. `file:<name>/<path>` sources load from it in `img`, `background-image` and `border-image`. `Images.invalidate` and `Images.invalidateFolder` drop cached files after a change. See [Images from files](elements.html#image-files).",
              "New image formats: APNG (animated, composited like a browser), JPEG, BMP, TGA and WebP (lossy, lossless, alpha and animated, decoded by WeaveUI itself without native code), from resources and from files. The format comes from the file content. Raster images above 4096 px are scaled down.",
              "`border-image` and its longhands: 9-slice frames with `stretch`, `repeat`, `round` and `space`, `fill` and `outset`. All nine parts of one image are drawn in one batch and cut once per display list.",
+             "Fonts from files: `FontManager.registerFile(family, path)` and `FontManager.unregister(family)`. See [Fonts](elements.html#fonts).",
              "`image-rendering`: `smooth` samples images linearly, `pixelated` keeps them sharp. The default `auto` stays nearest like before.",
              "Images follow `border-radius` with anti-aliased corners: `img`, stretched backgrounds and every copy of a sized, positioned or tiled `url()` background. Before, images were always drawn square."),
     *release("0.14.2", "2026-12-18",
