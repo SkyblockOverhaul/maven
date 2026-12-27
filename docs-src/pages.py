@@ -1438,7 +1438,7 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
-    *release("0.15.0", "unreleased",
+    *release("0.15.0", "2026-12-27",
              "Image folders: `Images.addFolder(name, dir)` registers a folder on disk. `file:<name>/<path>` sources load from it in `img`, `background-image` and `border-image`. `Images.invalidate` and `Images.invalidateFolder` drop cached files after a change. See [Images from files](elements.html#image-files).",
              "Inline images: `data:image/svg+xml,<svg …>` and `data:image/png;base64,…` work as a source in `img`, `background-image` and `border-image`. Good for shapes your code makes, like a ring that follows a value. The last 128 of them stay loaded.",
              "New image formats: APNG (animated, composited like a browser), JPEG, BMP, TGA and WebP (lossy, lossless, alpha and animated, decoded by WeaveUI itself without native code), from resources and from files. The format comes from the file content. Raster images above 4096 px are scaled down.",
