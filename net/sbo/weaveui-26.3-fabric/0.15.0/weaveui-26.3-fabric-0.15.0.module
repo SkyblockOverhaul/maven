@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.sbo",
+    "module": "weaveui-26.3-fabric",
+    "version": "0.15.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "weaveui-26.3-fabric-0.15.0.jar",
+          "url": "weaveui-26.3-fabric-0.15.0.jar",
+          "size": 3438802,
+          "sha512": "35e411ab099794242abd7d77c8e20de70591847aa5d43f4813d1784fde65e82068214027b3e288ca7613d584dd664dcea37e35fdac1a432d120757f514e69612",
+          "sha256": "07a1b4b85d934b85cb637936b31d301fa83e30e7f03bc3f99d1c0b94784a9b1a",
+          "sha1": "ed7e3e7e6b86b9715f47d8256e73f6660c2317d9",
+          "md5": "6d97672ad0f394aa62cc0de977cf3d7b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.19.5"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.161.0+26.3"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-language-kotlin",
+          "version": {
+            "requires": "1.14.4+kotlin.2.5.0"
+          }
+        },
+        {
+          "group": "com.github.weisj",
+          "module": "jsvg",
+          "version": {
+            "requires": "2.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "weaveui-26.3-fabric-0.15.0.jar",
+          "url": "weaveui-26.3-fabric-0.15.0.jar",
+          "size": 3438802,
+          "sha512": "35e411ab099794242abd7d77c8e20de70591847aa5d43f4813d1784fde65e82068214027b3e288ca7613d584dd664dcea37e35fdac1a432d120757f514e69612",
+          "sha256": "07a1b4b85d934b85cb637936b31d301fa83e30e7f03bc3f99d1c0b94784a9b1a",
+          "sha1": "ed7e3e7e6b86b9715f47d8256e73f6660c2317d9",
+          "md5": "6d97672ad0f394aa62cc0de977cf3d7b"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "weaveui-26.3-fabric-0.15.0-sources.jar",
+          "url": "weaveui-26.3-fabric-0.15.0-sources.jar",
+          "size": 1617516,
+          "sha512": "831b147ecb0186638269e155e8ff1df3b03978f23e9f376fc73c3c7450c8baa3bf58cee7c8bc0006402c16b690b842fd95664f6ec7eade405ed7369b50c5d597",
+          "sha256": "c23290eb4bc1cd5c376f8444f29ac750c92259f9ed12024ea79f4dacc33860c5",
+          "sha1": "31df62cb0f82ea9e665edbdda4e59306c6cb9326",
+          "md5": "cd6e1e0d174753478c3bc7d6f8d801e2"
+        }
+      ]
+    }
+  ]
+}
