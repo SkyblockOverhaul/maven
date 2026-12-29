@@ -649,7 +649,9 @@ portal {
         code('// The same in code:\nFontManager.register("roboto", 400, false, "mymod:fonts/roboto-regular.ttf")\nFontManager.register("roboto", 700, false, "mymod:fonts/roboto-bold.ttf")'),
         p("Since 0.15.0 fonts can also come from files on disk, for example fonts your users drop into a config folder. "
           "`FontManager.registerFile(family, path)` registers one TTF or OTF file for every weight and style (up to 16 MB, loaded on first use). "
-          "Calling it again for the same path after the file changed loads the new file. `FontManager.unregister(family)` forgets a family; text falls back to the default font on its next layout."),
+          "Calling it again for the same path after the file changed loads the new file. `FontManager.unregister(family)` forgets a family; text falls back to the default font on its next layout. "
+          "Since 0.16.0 `registerFile(family, path, minWeight, maxWeight)` takes a range of weights, so a bold file can be its own face."),
+        p("Since 0.16.0 a font without a bold face gets thicker outlines from `font-weight: 600` on, and a font without an italic face gets slanted ones, like in browsers. Before, such text looked like normal text."),
         p("Characters a font does not have come from the Minecraft font. Since 0.15.0 private use characters (`U+E000` and up) in Inter and in font files always do, "
           "because server resource packs put their icons there. A font registered from resources keeps its own glyphs, so icon fonts work."),
         code('FontManager.registerFile("my-font", configDir.resolve("fonts/MyFont.ttf"))\n// in CSS: font-family: my-font;'),
@@ -1438,6 +1440,12 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.16.0", "2026-12-29",
+             "Fonts without a bold or italic face get thicker or slanted outlines, like in browsers. Before, bold and italic text in such a font looked like normal text.",
+             "`FontManager.registerFile(family, path, minWeight, maxWeight)` registers a font file for a range of weights, for example the bold file of a font.",
+             "`WeaveUIHud.draw` starts on a whole pixel of the screen. Before, a HUD at a position between two pixels lost rows or columns of its letters.",
+             "Text in the Minecraft font is measured without rounding each part up, so the colored parts of a line have no extra gaps when a mod or resource pack replaces that font.",
+             "`VanillaFont.aim` (`TextAim`): a mod that replaces the letters of the Minecraft font learns where WeaveUI draws each text on the screen, so it can draw them for that size."),
     *release("0.15.0", "2026-12-27",
              "Image folders: `Images.addFolder(name, dir)` registers a folder on disk. `file:<name>/<path>` sources load from it in `img`, `background-image` and `border-image`. `Images.invalidate` and `Images.invalidateFolder` drop cached files after a change. See [Images from files](elements.html#image-files).",
              "Inline images: `data:image/svg+xml,<svg …>` and `data:image/png;base64,…` work as a source in `img`, `background-image` and `border-image`. Good for shapes your code makes, like a ring that follows a value. The last 128 of them stay loaded.",
