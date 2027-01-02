@@ -1440,6 +1440,8 @@ def release(ver, date, *items):
 
 
 changelog = Page("changelog", "Changelog", "Overview", "What changed in each WeaveUI release, newest first. Versions up to 0.12.20 were released as GuiLib.", [
+    *release("0.16.1", "2027-01-02",
+             "The metrics window (`Ctrl + F12`) logs when it can not read its CPU and memory numbers. Before, the error was dropped without a word. The same message is logged only once."),
     *release("0.16.0", "2026-12-29",
              "Fonts without a bold or italic face get thicker or slanted outlines, like in browsers. Before, bold and italic text in such a font looked like normal text.",
              "`FontManager.registerFile(family, path, minWeight, maxWeight)` registers a font file for a range of weights, for example the bold file of a font.",
